@@ -1,0 +1,3485 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <title>The Cell Division Cycle: Mitosis & Meiosis</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    /* ========== RESET & BASE ========== */
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html,
+    body {
+      height: 100%;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at top left, #111827 0, #020617 40%, #000 100%);
+      background-attachment: fixed;
+      color: #e5e7eb;
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.6;
+      overflow-x: hidden;
+      transition: background 0.6s ease;
+    }
+
+    :root {
+      --accent-mitosis: #22d3ee;
+      --accent-meiosis: #a855f7;
+      --accent: var(--accent-mitosis);
+      --accent-soft: rgba(34, 211, 238, 0.25);
+      --bg-elevated: rgba(15, 23, 42, 0.88);
+      --border-subtle: rgba(148, 163, 184, 0.3);
+      --text-main: #e5e7eb;
+      --text-muted: #9ca3af;
+      --text-soft: #6b7280;
+      --radius-xl: 24px;
+      --radius-lg: 18px;
+      --radius-pill: 999px;
+      --blur-glass: 20px;
+      --nav-height: 68px;
+      --container-padding-x: clamp(1.5rem, 5vw, 4rem);
+    }
+
+    body[data-process="mitosis"] {
+      --accent: var(--accent-mitosis);
+      --accent-soft: rgba(34, 211, 238, 0.25);
+      background:
+        radial-gradient(circle at top left, #0f172a 0, #020617 40%, #000 100%);
+      background-attachment: fixed;
+    }
+
+    body[data-process="meiosis"] {
+      --accent: var(--accent-meiosis);
+      --accent-soft: rgba(168, 85, 247, 0.28);
+      background:
+        radial-gradient(circle at top right, #1f2937 0, #020617 40%, #020617 100%);
+      background-attachment: fixed;
+    }
+
+    body.reduce-motion {
+      scroll-behavior: auto;
+    }
+
+    body.reduce-motion * {
+      animation-duration: 0s !important;
+      animation-iteration-count: 1 !important;
+    }
+
+    .page {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding-inline: var(--container-padding-x);
+    }
+
+    section {
+      padding-block: 80px;
+      position: relative;
+    }
+
+    @media (max-width: 768px) {
+      section {
+        padding-block: 64px;
+      }
+    }
+
+    .section-heading {
+      font-size: clamp(1.6rem, 2.3vw, 2.4rem);
+      letter-spacing: 0.03em;
+      margin-bottom: 0.75rem;
+      font-weight: 650;
+    }
+
+    .section-subtitle {
+      color: var(--text-muted);
+      max-width: 560px;
+      font-size: 0.98rem;
+      margin-bottom: 2rem;
+    }
+
+    /* ========== NAVBAR ========== */
+    .top-nav {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(18px);
+      background: linear-gradient(to bottom,
+          rgba(15, 23, 42, 0.95),
+          rgba(15, 23, 42, 0.7),
+          transparent);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.25);
+    }
+
+    .top-nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: var(--nav-height);
+      gap: 1.5rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .brand-orbit {
+      width: 26px;
+      height: 26px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 30% 20%, #f9fafb, var(--accent));
+      box-shadow:
+        0 0 0 1px rgba(148, 163, 184, 0.3),
+        0 0 24px rgba(34, 211, 238, 0.7);
+      position: relative;
+    }
+
+    .brand-orbit::after {
+      content: "";
+      position: absolute;
+      inset: -4px;
+      border-radius: inherit;
+      border: 1px dashed rgba(148, 163, 184, 0.5);
+      opacity: 0.7;
+    }
+
+    .brand-title {
+      font-size: 0.95rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #d1d5db;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      font-size: 0.87rem;
+    }
+
+    .nav-link {
+      color: var(--text-soft);
+      text-decoration: none;
+      position: relative;
+      padding-bottom: 3px;
+      transition: color 150ms ease-out;
+    }
+
+    .nav-link::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0;
+      height: 2px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent), #38bdf8);
+      transition: width 220ms ease-out;
+    }
+
+    .nav-link:hover {
+      color: var(--text-main);
+    }
+
+    .nav-link:hover::after {
+      width: 100%;
+    }
+
+    .control-row {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .chip {
+      font-size: 0.75rem;
+      border-radius: 999px;
+      padding: 0.25rem 0.7rem;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      color: var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: rgba(15, 23, 42, 0.9);
+      backdrop-filter: blur(14px);
+    }
+
+    .chip-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--accent);
+      box-shadow: 0 0 14px rgba(34, 211, 238, 0.9);
+    }
+
+    .toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.78rem;
+      color: var(--text-soft);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .toggle input {
+      display: none;
+    }
+
+    .toggle-track {
+      width: 36px;
+      height: 22px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.6);
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      padding: 2px;
+      transition: border 150ms ease-out, background 150ms ease-out, box-shadow 150ms ease-out;
+    }
+
+    .toggle-thumb {
+      width: 16px;
+      height: 16px;
+      border-radius: inherit;
+      background: radial-gradient(circle at 30% 20%, #f9fafb, var(--accent));
+      box-shadow: 0 0 10px rgba(34, 211, 238, 0.7);
+      transform: translateX(0);
+      transition: transform 220ms ease-out;
+    }
+
+    .toggle input:checked+.toggle-track {
+      border-color: rgba(155, 163, 184, 0.9);
+      background: rgba(15, 23, 42, 1);
+      box-shadow: 0 0 0 1px rgba(15, 23, 42, 1);
+    }
+
+    .toggle input:checked+.toggle-track .toggle-thumb {
+      transform: translateX(12px);
+    }
+
+    @media (max-width: 768px) {
+      .top-nav-inner {
+        align-items: flex-start;
+        padding-block: 0.6rem;
+      }
+
+      .nav-links {
+        display: none;
+      }
+    }
+
+    /* ========== GLASS PANELS / CARDS ========== */
+    .glass-panel {
+      /* Made more transparent for unified background feel */
+      background: rgba(15, 23, 42, 0.6);
+      border-radius: var(--radius-xl);
+      border: 1px solid var(--border-subtle);
+      box-shadow: 0 24px 60px rgba(15, 23, 42, 0.9);
+      backdrop-filter: blur(var(--blur-glass));
+      padding: clamp(1.8rem, 3vw, 2.4rem);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .glass-panel::before {
+      content: "";
+      position: absolute;
+      inset: -20%;
+      background:
+        radial-gradient(circle at 0 0, rgba(34, 211, 238, 0.16), transparent 60%),
+        radial-gradient(circle at 100% 100%, rgba(168, 85, 247, 0.18), transparent 60%);
+      opacity: 0.4;
+      pointer-events: none;
+    }
+
+    .panel-inner {
+      position: relative;
+      z-index: 1;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.6);
+      background: rgba(15, 23, 42, 0.96);
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-bottom: 1.1rem;
+    }
+
+    .badge-pip {
+      width: 9px;
+      height: 9px;
+      border-radius: 999px;
+      background: var(--accent);
+      box-shadow: 0 0 16px rgba(34, 211, 238, 0.9);
+    }
+
+    /* ========== HERO ========== */
+    .hero {
+      min-height: calc(100vh - var(--nav-height));
+      display: flex;
+      align-items: center;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.5fr) minmax(0, 1.3fr);
+      gap: clamp(2.2rem, 5vw, 3.4rem);
+      align-items: center;
+    }
+
+    @media (max-width: 960px) {
+      .hero-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .hero-title {
+      font-size: clamp(2.5rem, 3.8vw, 3.4rem);
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      margin-bottom: 0.9rem;
+    }
+
+    .hero-gradient-text {
+      background: linear-gradient(120deg, #e5e7eb, var(--accent), #a5b4fc);
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .hero-subtitle {
+      color: var(--text-muted);
+      font-size: 0.98rem;
+      max-width: 540px;
+      margin-bottom: 1.8rem;
+    }
+
+    .hero-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-bottom: 1.6rem;
+    }
+
+    .pill {
+      border-radius: 999px;
+      padding: 0.35rem 0.85rem;
+      font-size: 0.8rem;
+      background: rgba(15, 23, 42, 0.96);
+      border: 1px solid rgba(148, 163, 184, 0.45);
+      color: var(--text-soft);
+    }
+
+    .pill strong {
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      align-items: center;
+    }
+
+    .btn {
+      border-radius: var(--radius-pill);
+      border: 1px solid transparent;
+      font-size: 0.9rem;
+      padding: 0.7rem 1.35rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      background: transparent;
+      color: var(--text-main);
+      transition: background 200ms ease-out, transform 150ms ease-out,
+        box-shadow 220ms ease-out, border-color 200ms ease-out, color 200ms ease-out;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn-primary {
+      background: radial-gradient(circle at 10% 0, #e5e7eb, var(--accent));
+      color: #020617;
+      box-shadow: 0 20px 40px rgba(15, 23, 42, 0.9);
+    }
+
+    .btn-primary::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at top left, rgba(255, 255, 255, 0.35), transparent 60%);
+      opacity: 0;
+      transition: opacity 220ms ease-out;
+    }
+
+    .btn-primary:hover::after {
+      opacity: 1;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px) scale(1.01);
+      box-shadow: 0 26px 60px rgba(15, 23, 42, 0.95);
+    }
+
+    .btn-ghost {
+      border-color: rgba(148, 163, 184, 0.6);
+      background: rgba(15, 23, 42, 0.96);
+      color: var(--text-muted);
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--accent);
+      color: var(--text-main);
+      background: #020617;
+      box-shadow: 0 18px 40px rgba(15, 23, 42, 0.95);
+      transform: translateY(-1px);
+    }
+
+    .btn-icon {
+      font-size: 1.1rem;
+    }
+
+    .hero-meta {
+      display: flex;
+      gap: 1.2rem;
+      flex-wrap: wrap;
+      margin-top: 1.4rem;
+      font-size: 0.78rem;
+      color: var(--text-soft);
+    }
+
+    .hero-meta-item {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .hero-meta-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      box-shadow: 0 0 14px rgba(34, 211, 238, 0.7);
+    }
+
+    .hero-visual {
+      position: relative;
+      width: 100%;
+      /* Ensure it fills grid column */
+      height: 340px;
+      max-width: 420px;
+      margin-inline: auto;
+      pointer-events: none;
+    }
+
+    /* Cell Membrane / Outer Shell */
+    /* Hero Blob Cell Animation */
+    .hero-blob-cell {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      margin: auto;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      /* Visible boundary */
+      /* Multi-layered gradient for 3D depth */
+      background:
+        radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.1), transparent 40%),
+        /* Specular highlight */
+        radial-gradient(circle at 50% 50%, rgba(34, 211, 238, 0.1), rgba(34, 211, 238, 0.05) 60%, transparent 80%),
+        /* Body color */
+        radial-gradient(circle at 85% 85%, rgba(15, 23, 42, 0.5), transparent 70%);
+      /* Ambient occlusion/shadow */
+
+      box-shadow:
+        inset 0 0 40px rgba(0, 0, 0, 0.4),
+        /* Inner depth */
+        inset 4px 4px 12px rgba(255, 255, 255, 0.9),
+        /* Sharp Rim light */
+        inset -10px -10px 40px rgba(0, 0, 0, 0.6),
+        /* Deep core shadow */
+        0 0 80px rgba(34, 211, 238, 0.15);
+      /* Outer glow */
+      border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+      animation: blobMorph 12s ease-in-out infinite alternate;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      z-index: 10;
+    }
+
+    .hero-blob-cell::before {
+      /* Cytoskeleton & Texture */
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background:
+        /* Microtubules */
+        repeating-linear-gradient(45deg, transparent, transparent 10px, rgba(255, 255, 255, 0.03) 10px, rgba(255, 255, 255, 0.03) 11px),
+        repeating-linear-gradient(-45deg, transparent, transparent 15px, rgba(255, 255, 255, 0.02) 15px, rgba(255, 255, 255, 0.02) 16px),
+        /* Volumetric highlight */
+        radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.2) 0%, transparent 50%);
+      opacity: 0.8;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .hero-blob-nucleolus {
+      position: absolute;
+      width: 35%;
+      height: 35%;
+      background: radial-gradient(circle at 40% 40%, #4b5563, #1f2937 90%);
+      border-radius: 50%;
+      top: 30%;
+      left: 30%;
+      filter: blur(4px);
+      /* Softer, deeper look */
+      opacity: 0.7;
+      /* No z-index or negative to sit behind */
+    }
+
+    .hero-blob-nucleus {
+      width: 45%;
+      height: 45%;
+      /* 3D Sphere look for Nucleus */
+      background: radial-gradient(circle at 35% 35%, rgba(255, 255, 255, 0.4) 0%, rgba(229, 231, 235, 0.3) 20%, rgba(156, 163, 175, 0.2) 60%, rgba(75, 85, 99, 0.8) 100%);
+      /* More translucent to show nucleolus inside */
+      border-radius: 50% 50% 50% 50% / 50% 50% 50% 50%;
+      box-shadow:
+        inset -5px -5px 15px rgba(0, 0, 0, 0.6),
+        /* Core shadow */
+        inset 2px 2px 8px rgba(255, 255, 255, 0.9),
+        /* Highlight */
+        0 0 25px rgba(0, 0, 0, 0.5);
+      /* Drop shadow on cytoplasm */
+      position: relative;
+      animation: nucleusMorph 10s ease-in-out infinite alternate-reverse;
+      display: grid;
+      place-items: center;
+      z-index: 5;
+      /* Ensure above texture */
+    }
+
+    @keyframes blobMorph {
+      0% {
+        border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+      }
+
+      50% {
+        border-radius: 30% 60% 70% 40% / 50% 60% 30% 60%;
+      }
+
+      100% {
+        border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+        transform: rotate(5deg);
+      }
+    }
+
+    @keyframes nucleusMorph {
+      0% {
+        transform: translate(0, 0) scale(1);
+        border-radius: 50%;
+      }
+
+      100% {
+        transform: translate(-5px, 5px) scale(1.05);
+        border-radius: 55% 45% 50% 50% / 50% 55% 45% 50%;
+      }
+    }
+
+    /* Floating chromosomes inside nucleus */
+    .hero-blob-nucleus .chromosome-body {
+      position: absolute;
+      opacity: 0.9;
+      transform-origin: center;
+      animation: floatChrom 8s ease-in-out infinite alternate;
+    }
+
+    @keyframes floatChrom {
+      from {
+        transform: translateY(0) rotate(var(--r, 0deg));
+      }
+
+      to {
+        transform: translateY(-5px) rotate(calc(var(--r, 0deg) + 5deg));
+      }
+    }
+
+    /* Organelles */
+    .hero-blob-organelle {
+      position: absolute;
+      opacity: 0.7;
+      border-radius: 999px;
+      animation: floatOrganelle 15s ease-in-out infinite alternate;
+    }
+
+    @keyframes floatOrganelle {
+      from {
+        transform: translate(0, 0);
+      }
+
+      to {
+        transform: translate(10px, -10px);
+      }
+    }
+
+    .hero-organelle-mito {
+      width: 24px;
+      height: 12px;
+      /* Bean shape */
+      border-radius: 999px;
+      background: linear-gradient(135deg, #fca5a5, #ef4444);
+      border: none;
+      box-shadow:
+        inset 1px 1px 3px rgba(255, 255, 255, 0.5),
+        inset -1px -1px 3px rgba(0, 0, 0, 0.5),
+        3px 3px 8px rgba(0, 0, 0, 0.4);
+      overflow: hidden;
+      z-index: 6;
+      /* Above ER/Ribosomes */
+    }
+
+    /* Internal cristae texture */
+    .hero-organelle-mito::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(90deg, transparent, transparent 3px, rgba(0, 0, 0, 0.1) 3px, rgba(0, 0, 0, 0.1) 4px);
+      transform: rotate(20deg);
+    }
+
+    .hero-organelle-golgi {
+      width: 28px;
+      height: 8px;
+      background: linear-gradient(to bottom, #fdba74, #ea580c);
+      border-radius: 999px;
+      box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.3);
+      opacity: 0.85;
+      /* Jelly-like */
+    }
+
+    /* Centrosomes (T-shaped centrioles) */
+    .hero-centrosome {
+      position: absolute;
+      width: 14px;
+      height: 14px;
+      /* Glowing center */
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.8), transparent 70%);
+    }
+
+    .hero-centriole {
+      position: absolute;
+      background: #cbd5e1;
+      /* microtubule color */
+      border-radius: 2px;
+      box-shadow: 0 0 4px rgba(255, 255, 255, 0.4);
+    }
+
+    .hero-centriole.h {
+      width: 12px;
+      height: 4px;
+      top: 5px;
+      left: 1px;
+    }
+
+    .hero-centriole.v {
+      width: 4px;
+      height: 12px;
+      top: 1px;
+      left: 5px;
+    }
+
+    /* Ribosomes - Scattered dots via box-shadow */
+    .hero-ribosomes {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.6;
+      /* Random scatter of small dots */
+      box-shadow:
+        20px 40px 0 rgba(255, 255, 255, 0.15),
+        60px 80px 0 rgba(255, 255, 255, 0.15),
+        120px 40px 0 rgba(255, 255, 255, 0.15),
+        250px 180px 0 rgba(255, 255, 255, 0.15),
+        180px 240px 0 rgba(255, 255, 255, 0.15),
+        40px 220px 0 rgba(255, 255, 255, 0.15),
+        300px 100px 0 rgba(255, 255, 255, 0.15);
+      width: 3px;
+      height: 3px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.15);
+      animation: floatRibosomes 20s linear infinite;
+    }
+
+    @keyframes floatRibosomes {
+      from {
+        transform: rotate(0deg);
+      }
+
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    /* Endoplasmic Reticulum (ER) */
+    .hero-er {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) rotate(45deg);
+      width: 65%;
+      height: 60%;
+      border-radius: 40% 60% 50% 50% / 50% 50% 60% 40%;
+      border: 1px dashed rgba(255, 255, 255, 0.08);
+      box-shadow:
+        0 0 0 6px rgba(255, 255, 255, 0.02),
+        inset 0 0 20px rgba(0, 0, 0, 0.1);
+      z-index: 1;
+      /* Behind nucleus */
+      animation: blobMorph 15s ease-in-out infinite alternate;
+      pointer-events: none;
+    }
+
+    @keyframes heroSpin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    .hero-satellites {
+      position: absolute;
+      inset: 0;
+    }
+
+    .hero-satellite {
+      position: absolute;
+      width: 16px;
+      height: 16px;
+      border-radius: 999px;
+      background:
+        radial-gradient(circle at 30% 20%, #ffffff, #e5e7eb);
+      box-shadow:
+        0 0 16px rgba(34, 211, 238, 0.9),
+        0 8px 16px rgba(15, 23, 42, 0.9);
+      opacity: 0.95;
+      animation: satelliteOrbit 20s linear infinite;
+    }
+
+    .hero-satellite:nth-child(1) {
+      top: 8%;
+      left: 8%;
+      animation-delay: -5s;
+    }
+
+    .hero-satellite:nth-child(2) {
+      bottom: 9%;
+      right: 10%;
+      animation-delay: -10s;
+      filter: hue-rotate(90deg);
+    }
+
+    .hero-satellite:nth-child(3) {
+      top: 50%;
+      right: -3%;
+      animation-delay: -14s;
+      width: 14px;
+      height: 14px;
+    }
+
+    @keyframes heroCellFloat {
+      0% {
+        transform: translate3d(0, 8px, 0) rotateX(12deg) rotateZ(-6deg);
+      }
+
+      50% {
+        transform: translate3d(0, -10px, 0) rotateX(16deg) rotateZ(5deg);
+      }
+
+      100% {
+        transform: translate3d(0, 6px, 0) rotateX(10deg) rotateZ(-4deg);
+      }
+    }
+
+    @keyframes dnaWiggle {
+
+      0%,
+      100% {
+        transform: rotate(-20deg);
+      }
+
+      50% {
+        transform: rotate(-12deg) translateX(-1px);
+      }
+    }
+
+    @keyframes heroOrbit {
+      to {
+        transform: rotateZ(378deg);
+      }
+    }
+
+    @keyframes satelliteOrbit {
+      0% {
+        transform: translate(0, 0);
+      }
+
+      50% {
+        transform: translate(4px, -6px);
+      }
+
+      100% {
+        transform: translate(0, 0);
+      }
+    }
+
+    /* ========== OVERVIEW TOGGLE SECTION ========== */
+    .overview-section {
+      position: relative;
+    }
+
+    .overview-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1.5rem;
+      margin-bottom: 1.6rem;
+      flex-wrap: wrap;
+    }
+
+    .process-toggle {
+      position: relative;
+      display: inline-flex;
+      padding: 0.28rem;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.98);
+      border: 1px solid rgba(148, 163, 184, 0.45);
+      box-shadow:
+        0 0 0 1px rgba(15, 23, 42, 0.9),
+        0 18px 40px rgba(15, 23, 42, 0.8);
+    }
+
+    .process-toggle-btn {
+      position: relative;
+      border: none;
+      background: transparent;
+      color: var(--text-soft);
+      font-size: 0.8rem;
+      padding: 0.4rem 1.1rem;
+      border-radius: inherit;
+      cursor: pointer;
+      z-index: 1;
+      white-space: nowrap;
+      transition: color 150ms ease-out;
+    }
+
+    .process-toggle-btn.is-active {
+      color: #020617;
+      font-weight: 500;
+    }
+
+    .process-toggle-highlight {
+      position: absolute;
+      top: 3px;
+      bottom: 3px;
+      left: 3px;
+      width: calc(50% - 3px);
+      border-radius: 999px;
+      background: radial-gradient(circle at 10% 0, #e5e7eb, var(--accent));
+      box-shadow: 0 16px 32px rgba(15, 23, 42, 0.9);
+      transform: translateX(0);
+      transition: transform 240ms ease-out;
+      z-index: 0;
+    }
+
+    .process-toggle[data-active="mitosis"] .process-toggle-highlight {
+      transform: translateX(0);
+    }
+
+    .process-toggle[data-active="meiosis"] .process-toggle-highlight {
+      transform: translateX(100%);
+    }
+
+    .overview-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.2fr);
+      gap: 1.8rem;
+      align-items: center;
+    }
+
+    @media (max-width: 960px) {
+      .overview-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .overview-copy {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+    }
+
+    .overview-copy strong {
+      color: #e5e7eb;
+      font-weight: 500;
+    }
+
+    .overview-copy ul {
+      margin-top: 0.9rem;
+      list-style: none;
+    }
+
+    .overview-copy li {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.5rem;
+      font-size: 0.9rem;
+    }
+
+    .overview-copy li::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      box-shadow: 0 0 12px rgba(34, 211, 238, 0.8);
+    }
+
+    .overview-infographic {
+      position: relative;
+      border-radius: var(--radius-lg);
+      background:
+        radial-gradient(circle at 0 0, rgba(34, 211, 238, 0.2), transparent 60%),
+        radial-gradient(circle at 100% 100%, rgba(168, 85, 247, 0.2), transparent 60%),
+        rgba(15, 23, 42, 0.98);
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      padding: 1.3rem 1.4rem;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 1.2rem;
+      overflow: hidden;
+    }
+
+    .overview-column {
+      position: relative;
+      z-index: 1;
+    }
+
+    @media (max-width: 640px) {
+      .overview-infographic {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .overview-column-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 0.6rem;
+      font-size: 0.85rem;
+    }
+
+    .overview-tag {
+      font-size: 0.7rem;
+      padding: 0.18rem 0.55rem;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.95);
+      border: 1px solid rgba(148, 163, 184, 0.55);
+      color: var(--text-soft);
+    }
+
+    .overview-number {
+      font-size: 1.6rem;
+      font-weight: 600;
+      display: flex;
+      align-items: baseline;
+      gap: 0.28rem;
+      color: #e5e7eb;
+    }
+
+    .overview-number span {
+      font-size: 0.78rem;
+      color: var(--text-soft);
+    }
+
+    .overview-list {
+      list-style: none;
+      margin-top: 0.5rem;
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+
+    .overview-list li {
+      display: flex;
+      gap: 0.45rem;
+      margin-top: 0.3rem;
+    }
+
+    .overview-list-label {
+      min-width: 88px;
+      color: var(--text-soft);
+    }
+
+    .overview-pill-bar {
+      margin-top: 1rem;
+      display: flex;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+      font-size: 0.75rem;
+    }
+
+    .overview-pill {
+      border-radius: 999px;
+      padding: 0.25rem 0.65rem;
+      background: rgba(15, 23, 42, 0.8);
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      backdrop-filter: blur(8px);
+    }
+
+    /* ========== REVEAL ON SCROLL ========== */
+    .reveal-on-scroll {
+      opacity: 0;
+      transform: translateY(24px);
+      transition:
+        opacity 600ms ease-out,
+        transform 600ms ease-out;
+    }
+
+    .reveal-on-scroll.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ========== MITOSIS SECTION ========== */
+    .mitosis-layout {
+      display: grid;
+      /* Timeline | Visualization (Diagram + Text) */
+      grid-template-columns: 240px 1fr;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    @media (max-width: 960px) {
+      .mitosis-layout {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .timeline {
+      position: relative;
+      padding: 1.2rem 1rem 1.2rem 0.3rem;
+      border-radius: var(--radius-lg);
+      background: rgba(15, 23, 42, 0.98);
+      border: 1px solid rgba(148, 163, 184, 0.45);
+      box-shadow: 0 22px 40px rgba(15, 23, 42, 0.95);
+      overflow: hidden;
+    }
+
+    .timeline::before {
+      content: "";
+      position: absolute;
+      top: 1.5rem;
+      bottom: 1.5rem;
+      left: 27px;
+      width: 2px;
+      background: linear-gradient(to bottom,
+          rgba(148, 163, 184, 0.3),
+          rgba(148, 163, 184, 0.8),
+          rgba(148, 163, 184, 0.2));
+    }
+
+    .timeline-step {
+      position: relative;
+      padding: 0.45rem 0.8rem 0.45rem 3.2rem;
+      border-radius: 16px;
+      margin-bottom: 0.35rem;
+      cursor: pointer;
+      transition: background 220ms ease-out, transform 150ms ease-out,
+        box-shadow 180ms ease-out;
+      font-size: 0.9rem;
+    }
+
+    .timeline-step:last-child {
+      margin-bottom: 0;
+    }
+
+    .timeline-step::before {
+      content: "";
+      position: absolute;
+      left: 18px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 18px;
+      height: 18px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 30% 20%, #e5e7eb, var(--accent));
+      box-shadow:
+        0 0 0 1px rgba(15, 23, 42, 1),
+        0 0 20px rgba(34, 211, 238, 0.8);
+      opacity: 0.4;
+      transition: opacity 150ms ease-out, transform 150ms ease-out;
+    }
+
+    .timeline-step:hover {
+      background: radial-gradient(circle at 0 0, rgba(34, 211, 238, 0.18), transparent 70%);
+      transform: translateX(2px);
+    }
+
+    .timeline-step-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.4rem;
+      color: #e5e7eb;
+    }
+
+    .timeline-step-title {
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      font-size: 0.78rem;
+    }
+
+    .timeline-step-badge {
+      font-size: 0.7rem;
+      color: var(--text-soft);
+      padding: 0.1rem 0.5rem;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.5);
+    }
+
+    .timeline-step-desc {
+      font-size: 0.8rem;
+      color: var(--text-soft);
+      margin-top: 0.1rem;
+    }
+
+    .timeline-step.is-active {
+      background: radial-gradient(circle at 0 0, rgba(34, 211, 238, 0.25), transparent 70%);
+      box-shadow: 0 16px 30px rgba(15, 23, 42, 0.9);
+      transform: translateX(3px);
+    }
+
+    .timeline-step.is-active::before {
+      opacity: 1;
+      transform: translateY(-50%) scale(1.08);
+    }
+
+    .timeline-footer {
+      margin-top: 0.7rem;
+      font-size: 0.78rem;
+      color: var(--text-soft);
+      padding-left: 3.2rem;
+    }
+
+    .timeline-footer strong {
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    .mitosis-visual,
+    .meiosis-visual {
+      position: relative;
+      border-radius: var(--radius-xl);
+      padding: 1.5rem 1.6rem;
+      background:
+        radial-gradient(circle at 0 0, rgba(34, 211, 238, 0.18), transparent 60%),
+        radial-gradient(circle at 100% 100%, rgba(129, 140, 248, 0.25), transparent 60%),
+        rgba(15, 23, 42, 0.98);
+      border: 1px solid rgba(148, 163, 184, 0.5);
+      box-shadow: 0 22px 50px rgba(15, 23, 42, 0.96);
+      overflow: hidden;
+      min-height: 260px;
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    @media (max-width: 960px) {
+
+      .mitosis-visual,
+      .meiosis-visual {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .mitosis-diagram {
+      position: relative;
+      width: 280px;
+      height: 280px;
+      margin: 0;
+      display: grid;
+      place-items: center;
+    }
+
+    .mitosis-frame {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      opacity: 0;
+      transform: translateY(10px) scale(0.96);
+      transition: opacity 420ms ease-out, transform 420ms ease-out;
+    }
+
+    .mitosis-frame.is-active {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    /* Shared "cell drawing" primitives */
+    /* Shared "cell drawing" primitives - High Fidelity */
+    .diagram-cell {
+      position: relative;
+      border-radius: 50%;
+      width: 85%;
+      height: 85%;
+      /* 3D Sphere Gradient */
+      background:
+        radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.1), transparent 50%),
+        radial-gradient(circle at 50% 50%, #1e293b, #0f172a 90%);
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      box-shadow:
+        inset 0 0 30px rgba(0, 0, 0, 0.6),
+        0 10px 40px rgba(0, 0, 0, 0.5),
+        0 0 0 1px rgba(15, 23, 42, 0.8);
+      overflow: hidden;
+      transform-style: preserve-3d;
+      animation: blob-pulse 8s infinite alternate ease-in-out;
+    }
+
+    @keyframes blob-pulse {
+      0% {
+        border-radius: 50%;
+        transform: scale(1);
+      }
+
+      33% {
+        border-radius: 52% 48% 51% 49% / 51% 52% 48% 49%;
+        transform: scale(1.02);
+      }
+
+      66% {
+        border-radius: 49% 51% 48% 52% / 49% 48% 52% 51%;
+        transform: scale(0.98);
+      }
+
+      100% {
+        border-radius: 50%;
+        transform: scale(1);
+      }
+    }
+
+    .diagram-cell::before {
+      /* Subtle Texture */
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.02) 0, rgba(255, 255, 255, 0.02) 1px, transparent 1px, transparent 10px);
+      opacity: 0.5;
+      pointer-events: none;
+    }
+
+    .diagram-nucleus {
+      position: absolute;
+      inset: 24%;
+      border-radius: 50%;
+      /* 3D Nucleus */
+      background: radial-gradient(circle at 35% 35%, #e5e7eb, #9ca3af 30%, #4b5563 90%);
+      box-shadow:
+        inset -2px -2px 10px rgba(0, 0, 0, 0.5),
+        inset 1px 1px 5px rgba(255, 255, 255, 0.8),
+        0 0 20px rgba(0, 0, 0, 0.6);
+      z-index: 2;
+    }
+
+    .diagram-nucleus::after {
+      /* Nucleolus */
+      content: "";
+      position: absolute;
+      width: 25%;
+      height: 25%;
+      background: #1f2937;
+      border-radius: 50%;
+      top: 40%;
+      left: 40%;
+      filter: blur(2px);
+      opacity: 0.8;
+    }
+
+    .diagram-chromosome {
+      position: absolute;
+      width: 6px;
+      height: 30px;
+      border-radius: 999px;
+      /* Textured Banding */
+      background: repeating-linear-gradient(135deg,
+          var(--accent),
+          var(--accent) 4px,
+          rgba(255, 255, 255, 0.8) 5px,
+          var(--accent) 6px);
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.6);
+    }
+
+    /* Centrosome representation for diagrams */
+    .diagram-centrosome {
+      position: absolute;
+      width: 12px;
+      height: 12px;
+      display: grid;
+      place-items: center;
+    }
+
+    .diagram-centrosome::before,
+    .diagram-centrosome::after {
+      content: "";
+      position: absolute;
+      background: #fff;
+      box-shadow: 0 0 8px rgba(255, 255, 255, 0.9);
+      /* Stronger glow */
+    }
+
+    .diagram-centrosome::before {
+      width: 10px;
+      height: 3px;
+    }
+
+    .diagram-centrosome::after {
+      width: 3px;
+      height: 10px;
+    }
+
+    /* Spindle Fibers - Thinner, subtle */
+    .diagram-spindle {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 100%;
+      height: 2px;
+      /* Thicker for glow effect */
+      /* Glowing Microtubule Beam */
+      background: radial-gradient(ellipse at center, rgba(255, 255, 255, 0.8) 0%, rgba(255, 255, 255, 0.1) 60%, transparent 100%);
+      transform: translate(-50%, -50%) rotate(var(--r, 0deg));
+      z-index: 1;
+      filter: blur(0.5px);
+    }
+
+    /* Phase specific visual enhancements */
+    /* Prophase: Nucleus envelope breakdown */
+    [data-stage="prophase"] .diagram-nucleus {
+      border: 2px dashed rgba(255, 255, 255, 0.5);
+      background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.1), transparent);
+      box-shadow: none;
+    }
+
+    /* Metaphase: Plate visibility */
+    .metaphase-plate {
+      position: absolute;
+      top: 15%;
+      bottom: 15%;
+      left: 50%;
+      width: 0;
+      border-left: 2px dashed rgba(255, 255, 255, 0.3);
+      transform: translateX(-50%);
+      z-index: 1;
+    }
+
+    /* Anaphase: Elongate cell more */
+    /* Anaphase: Elongated oval */
+    [data-stage="anaphase"] .diagram-cell--elongated,
+    [data-step="anaphase1"] .diagram-cell--elongated,
+    [data-step="anaphase2"] .diagram-cell--elongated {
+      border-radius: 45%;
+      /* Smoother oval */
+      width: 95%;
+      /* Wider stretch */
+      height: 70%;
+      /* Subtle "pinch" hint via gradient (fake ambient occlusion in center) */
+      background:
+        radial-gradient(circle at 50% 50%, rgba(0, 0, 0, 0.3) 0%, transparent 40%),
+        radial-gradient(circle at 20% 40%, rgba(255, 255, 255, 0.1), transparent 50%),
+        radial-gradient(circle at 80% 40%, rgba(255, 255, 255, 0.1), transparent 50%),
+        linear-gradient(90deg, #1e293b 0%, #0f172a 45%, #020617 50%, #0f172a 55%, #1e293b 100%);
+    }
+
+    /* Telophase: Deep Pinch (Peanut Shape via Mask/Double) */
+    .diagram-cell--pinched {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: transparent !important;
+      border: none !important;
+      box-shadow: none !important;
+      overflow: visible !important;
+      gap: -15px;
+      /* Deeper overlap */
+      width: 100%;
+      /* Ensure full width usage */
+      animation: none !important;
+      /* No blob pulse on splitting cells */
+    }
+
+    .diagram-cell--pinched .diagram-lobe {
+      width: 60%;
+      /* Wider width */
+      height: 75%;
+      /* Lower height - "Wider peanut shape not higher" */
+      border-radius: 50% 40% 40% 50%;
+      /* Lobe shape */
+      background: radial-gradient(circle at 40% 40%, #1e293b, #0f172a);
+      box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.8);
+      position: relative;
+      border: 1px solid rgba(148, 163, 184, 0.3);
+    }
+
+    .diagram-cell--pinched .diagram-lobe:last-child {
+      border-radius: 40% 50% 50% 40%;
+      margin-left: -12%;
+      /* Deep overlap for pinch */
+      z-index: 0;
+    }
+
+    .diagram-cell--pinched .diagram-lobe:first-child {
+      z-index: 1;
+    }
+
+    /* Cytokinesis: Pinching effect */
+    .diagram-cell--double {
+      display: flex;
+      gap: 4px;
+      background: transparent !important;
+      border: none !important;
+      box-shadow: none !important;
+      overflow: visible !important;
+    }
+
+    .diagram-cell--double .diagram-cell-mini {
+      flex: 1;
+      border-radius: 50% 40% 40% 50%;
+      background: radial-gradient(circle at 30% 30%, #f9fafb, rgba(148, 163, 184, 0.5));
+      border: 2px solid rgba(148, 163, 184, 0.8);
+      position: relative;
+    }
+
+    .diagram-cell--double .diagram-cell-mini:last-child {
+      border-radius: 40% 50% 50% 40%;
+    }
+
+    .diagram-cell--elongated {
+      width: 90%;
+      height: 75%;
+      border-radius: 60% / 80%;
+    }
+
+    .diagram-cell--double {
+      width: 100%;
+      height: 80%;
+      background: transparent;
+      border: none;
+      box-shadow: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .diagram-cell-mini {
+      position: relative;
+      width: 48%;
+      /* Slightly larger */
+      aspect-ratio: 1 / 1;
+      border-radius: 50%;
+      /* 3D Sphere - Matches main cell */
+      background:
+        radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.1), transparent 50%),
+        radial-gradient(circle at 50% 50%, #1e293b, #0f172a 90%);
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      box-shadow:
+        inset 0 0 10px rgba(0, 0, 0, 0.6),
+        0 5px 20px rgba(0, 0, 0, 0.5),
+        0 0 0 1px rgba(15, 23, 42, 0.8);
+      overflow: hidden;
+      transform-style: preserve-3d;
+    }
+
+    .diagram-cell-mini::before {
+      /* Subtle Texture */
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.02) 0, rgba(255, 255, 255, 0.02) 1px, transparent 1px, transparent 10px);
+      opacity: 0.5;
+      pointer-events: none;
+    }
+
+    .diagram-nucleus {
+      position: absolute;
+      inset: 22%;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 20%, #e5e7eb, #020617);
+      border: 1px solid rgba(15, 23, 42, 0.85);
+      box-shadow:
+        0 0 0 1px rgba(15, 23, 42, 0.9),
+        0 0 18px rgba(15, 23, 42, 0.85);
+    }
+
+    .diagram-nucleus--small {
+      inset: 27%;
+    }
+
+    .diagram-chromatin {
+      position: absolute;
+      /* Dense Cloud */
+      border-radius: 999px;
+      background: repeating-radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.4), transparent 3px);
+      filter: blur(1px);
+      opacity: 0.6;
+      animation: chromatinPulse 6s ease-in-out infinite alternate;
+    }
+
+    @keyframes chromatinPulse {
+      0% {
+        transform: scale(1);
+        opacity: 0.5;
+      }
+
+      100% {
+        transform: scale(1.1);
+        opacity: 0.7;
+      }
+    }
+
+    @keyframes chromatinDrift {
+
+      0%,
+      100% {
+        transform: translateX(0);
+      }
+
+      50% {
+        transform: translateX(3px);
+      }
+    }
+
+    .diagram-chromosome {
+      position: absolute;
+      width: 4px;
+      height: 26px;
+      border-radius: 999px;
+      background: linear-gradient(to bottom, var(--accent), #a5b4fc);
+      box-shadow: 0 0 12px rgba(56, 189, 248, 0.7);
+    }
+
+    .diagram-chromosome--tetrad {
+      background: linear-gradient(180deg, #22d3ee, #f97316);
+    }
+
+    .diagram-spindle-pole {
+      position: absolute;
+      width: 12px;
+      height: 12px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 30% 20%, #e5e7eb, #4b5563);
+      box-shadow:
+        0 0 0 1px rgba(15, 23, 42, 0.9),
+        0 0 14px rgba(34, 211, 238, 0.8);
+      z-index: 10;
+    }
+
+    .diagram-spindle-line {
+      position: absolute;
+      width: 1px;
+      background: linear-gradient(to bottom, transparent, var(--accent), transparent);
+      opacity: 0.6;
+      transform-origin: top center;
+    }
+
+    .metaphase-plate {
+      position: absolute;
+      top: 10%;
+      bottom: 10%;
+      left: 50%;
+      width: 2px;
+      border-left: 2px dashed rgba(255, 255, 255, 0.15);
+      transform: translateX(-50%);
+      pointer-events: none;
+    }
+
+    .mitosis-visual-copy {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .mitosis-stage-label {
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.17em;
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .mitosis-stage-title {
+      font-size: 1.1rem;
+      font-weight: 500;
+      color: #e5e7eb;
+    }
+
+    .mitosis-bullets {
+      list-style: none;
+      font-size: 0.86rem;
+      margin-top: 0.25rem;
+    }
+
+    .mitosis-bullets li {
+      display: flex;
+      gap: 0.45rem;
+      margin-top: 0.2rem;
+    }
+
+    .mitosis-bullets li::before {
+      content: "•";
+      color: var(--accent);
+      font-size: 0.9rem;
+      margin-top: 0.02rem;
+    }
+
+    /* Better Chromosomes */
+    .chromosome-body {
+      position: absolute;
+      width: 20px;
+      height: 32px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .chromatid {
+      position: absolute;
+      width: 5px;
+      height: 100%;
+      background: linear-gradient(135deg, var(--accent), #60a5fa);
+      border-radius: 999px;
+      box-shadow: 0 0 10px rgba(34, 211, 238, 0.4);
+    }
+
+    .diagram-spindle-pole.aster::before {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 24px;
+      height: 24px;
+      background: radial-gradient(circle, rgba(34, 211, 238, 0.4), transparent 70%);
+      z-index: -1;
+    }
+
+    .chromatid.left {
+      transform: rotate(-12deg);
+    }
+
+    .chromatid.right {
+      transform: rotate(12deg);
+    }
+
+    .chromatid-single {
+      position: absolute;
+      width: 5px;
+      height: 28px;
+      background: var(--accent);
+      border-radius: 999px;
+      box-shadow: 0 0 8px rgba(34, 211, 238, 0.5);
+    }
+
+    .chromatid-v {
+      /* V shape for anaphase dragging */
+      width: 16px;
+      height: 24px;
+      position: absolute;
+    }
+
+    .chromatid-v::before,
+    .chromatid-v::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      width: 4px;
+      height: 100%;
+      background: var(--accent);
+      border-radius: 999px;
+      transform-origin: bottom center;
+    }
+
+    .chromatid-v::before {
+      transform: rotate(-25deg);
+      left: 20%;
+    }
+
+    .chromatid-v::after {
+      transform: rotate(25deg);
+      right: 20%;
+    }
+
+    .centromere {
+      position: absolute;
+      width: 7px;
+      height: 7px;
+      background: #fff;
+      border-radius: 50%;
+      z-index: 10;
+      box-shadow: 0 0 8px #fff;
+    }
+
+    /* ========== MEIOSIS SECTION ========== */
+    .meiosis-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.4fr);
+      gap: 2rem;
+      align-items: flex-start;
+    }
+
+    @media (max-width: 960px) {
+      .meiosis-layout {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .meiosis-columns {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    @media (max-width: 780px) {
+      .meiosis-columns {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .meiosis-column {
+      border-radius: var(--radius-lg);
+      background: rgba(15, 23, 42, 0.98);
+      border: 1px solid rgba(148, 163, 184, 0.45);
+      padding: 1.1rem 1.1rem 0.9rem;
+      box-shadow: 0 18px 36px rgba(15, 23, 42, 0.95);
+    }
+
+    .meiosis-column-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.5rem;
+      font-size: 0.85rem;
+    }
+
+    .meiosis-title {
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      font-size: 0.74rem;
+      color: var(--text-soft);
+    }
+
+    .meiosis-label {
+      font-size: 0.75rem;
+      border-radius: 999px;
+      padding: 0.2rem 0.6rem;
+      border: 1px solid rgba(148, 163, 184, 0.45);
+      color: var(--text-soft);
+    }
+
+    .meiosis-steps {
+      margin-top: 0.25rem;
+      list-style: none;
+      font-size: 0.87rem;
+    }
+
+    .meiosis-step {
+      position: relative;
+      padding: 0.42rem 0.55rem;
+      border-radius: 999px;
+      margin-bottom: 0.28rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      color: var(--text-soft);
+      transition: background 220ms ease-out, color 150ms ease-out,
+        transform 150ms ease-out;
+    }
+
+    .meiosis-step::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      box-shadow: 0 0 14px rgba(34, 211, 238, 0.9);
+      margin-right: 0.15rem;
+    }
+
+    .meiosis-step span {
+      font-size: 0.78rem;
+      opacity: 0.8;
+    }
+
+    .meiosis-step.is-active {
+      background: radial-gradient(circle at 0 0, rgba(168, 85, 247, 0.35), transparent 70%);
+      color: #e5e7eb;
+      transform: translateY(-1px);
+    }
+
+    .meiosis-controls {
+      display: flex;
+      gap: 0.7rem;
+      align-items: center;
+      margin-top: 0.7rem;
+      font-size: 0.8rem;
+      color: var(--text-soft);
+    }
+
+    .meiosis-visual {
+      position: relative;
+      border-radius: var(--radius-xl);
+      padding: 1.4rem 1.6rem;
+      background:
+        radial-gradient(circle at 0 0, rgba(168, 85, 247, 0.28), transparent 60%),
+        radial-gradient(circle at 100% 100%, rgba(34, 211, 238, 0.18), transparent 60%),
+        rgba(15, 23, 42, 0.98);
+      border: 1px solid rgba(148, 163, 184, 0.5);
+      box-shadow: 0 22px 50px rgba(15, 23, 42, 0.96);
+      min-height: 260px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.2fr);
+      gap: 1.6rem;
+      overflow: hidden;
+    }
+
+    @media (max-width: 780px) {
+      .meiosis-visual {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .meiosis-diagram {
+      position: relative;
+      width: 100%;
+      max-width: 280px;
+      aspect-ratio: 4 / 3;
+      margin-inline: 0;
+      margin-right: auto;
+    }
+
+    .meiosis-frame {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      opacity: 0;
+      transform: translateY(10px) scale(0.97);
+      transition: opacity 420ms ease-out, transform 420ms ease-out;
+    }
+
+    .meiosis-frame.is-active {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    .meiosis-visual-copy {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .meiosis-stage-label {
+      font-size: 0.74rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .meiosis-stage-title {
+      font-size: 1.1rem;
+      font-weight: 500;
+      color: #e5e7eb;
+    }
+
+    .meiosis-bullets {
+      list-style: none;
+      font-size: 0.86rem;
+    }
+
+    .meiosis-bullets li {
+      display: flex;
+      gap: 0.45rem;
+      margin-top: 0.2rem;
+    }
+
+    .meiosis-bullets li::before {
+      content: "•";
+      color: var(--accent);
+      font-size: 0.9rem;
+      margin-top: 0.02rem;
+    }
+
+    /* ========== COMPARISON SECTION ========== */
+    .comparison-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.4rem;
+    }
+
+    @media (max-width: 780px) {
+      .comparison-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .comparison-card {
+      border-radius: var(--radius-lg);
+      background: rgba(15, 23, 42, 0.98);
+      border: 1px solid rgba(148, 163, 184, 0.45);
+      padding: 1.2rem 1.3rem;
+      box-shadow: 0 20px 36px rgba(15, 23, 42, 0.95);
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+      font-size: 0.9rem;
+      transform: translateY(0);
+      transition: transform 150ms ease-out, box-shadow 200ms ease-out,
+        border 150ms ease-out;
+    }
+
+    .comparison-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 26px 46px rgba(15, 23, 42, 0.98);
+      border-color: var(--accent-soft);
+    }
+
+    .comparison-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.85rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .comparison-label {
+      font-size: 0.72rem;
+      border-radius: 999px;
+      padding: 0.2rem 0.6rem;
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      color: var(--text-soft);
+    }
+
+    .comparison-title {
+      font-size: 1rem;
+      font-weight: 500;
+    }
+
+    .comparison-list {
+      list-style: none;
+      margin-top: 0.3rem;
+      color: var(--text-muted);
+    }
+
+    .comparison-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.4rem;
+      margin-top: 0.2rem;
+    }
+
+    .comparison-icon {
+      font-size: 1rem;
+      line-height: 1;
+      opacity: 0.9;
+      margin-top: 0.08rem;
+    }
+
+    /* ========== FOOTER ========== */
+    footer {
+      border-top: 1px solid rgba(148, 163, 184, 0.3);
+      margin-top: 3rem;
+      position: relative;
+    }
+
+    .footer-inner {
+      padding: 1.2rem var(--container-padding-x) 1.6rem;
+      font-size: 0.8rem;
+      color: var(--text-soft);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 0.9rem;
+      flex-wrap: wrap;
+    }
+
+    .footer-link {
+      color: var(--text-muted);
+      text-decoration: none;
+    }
+
+    .footer-link:hover {
+      color: #e5e7eb;
+      text-decoration: underline;
+    }
+
+    .footer-gradient-bar {
+      position: absolute;
+      inset-inline: 15%;
+      bottom: -1px;
+      height: 2px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent-mitosis), #38bdf8, var(--accent-meiosis));
+      opacity: 0.9;
+      box-shadow: 0 0 24px rgba(34, 211, 238, 0.8);
+    }
+  </style>
+</head>
+
+<body data-process="mitosis">
+  <div class="page">
+    <!-- NAVBAR -->
+    <header class="top-nav" aria-label="Primary">
+      <div class="container top-nav-inner">
+        <div class="brand">
+          <div class="brand-orbit" aria-hidden="true"></div>
+          <div class="brand-title">GJH Mitosis/Meiosis</div>
+        </div>
+        <nav class="nav-links" aria-label="On-page navigation">
+          <a class="nav-link" href="#mitosis">Mitosis</a>
+          <a class="nav-link" href="#meiosis">Meiosis</a>
+          <a class="nav-link" href="#comparison">Compare</a>
+        </nav>
+        <div class="control-row">
+          <label class="toggle" for="reduceMotionToggle">
+            <input type="checkbox" id="reduceMotionToggle" />
+            <span class="toggle-track">
+              <span class="toggle-thumb"></span>
+            </span>
+            <span class="toggle-label">Reduce motion</span>
+          </label>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- HERO -->
+      <section class="hero" id="top">
+        <div class="container">
+          <div class="glass-panel">
+            <div class="panel-inner hero-grid">
+              <div>
+                <div class="badge">
+                  <span class="badge-pip"></span>
+                  <span>Visualizing the cell division cycle</span>
+                </div>
+                <h1 class="hero-title">
+                  The <span class="hero-gradient-text">Cell Division Cycle</span>:<br />
+                  Mitosis &amp; Meiosis
+                </h1>
+                <p class="hero-subtitle">
+                  Interactive, animated diagrams that walk you through every phase of mitosis and meiosis.
+                </p>
+
+                <div class="hero-pills">
+                  <div class="pill"><strong>Mitosis</strong> &mdash; identical daughter cells</div>
+                  <div class="pill"><strong>Meiosis</strong> &mdash; four unique gametes</div>
+                  <div class="pill"> Richard Krbica &middot; Jan Papranec &middot; Samuel Varga</div>
+                </div>
+
+                <div class="hero-actions">
+                  <button class="btn btn-primary" data-scroll-target="#mitosis">
+                    <span>Explore Mitosis</span>
+                    <span class="btn-icon">➜</span>
+                  </button>
+                  <button class="btn btn-ghost" data-scroll-target="#meiosis">
+                    <span>Explore Meiosis</span>
+                  </button>
+                </div>
+
+                <div class="hero-meta">
+                  <div class="hero-meta-item">
+                    <span class="hero-meta-dot"></span>
+                    <span>Step-by-step timelines synced with (attempted) visuals</span>
+                  </div>
+                  <div class="hero-meta-item">
+                    <span class="hero-meta-dot"></span>
+                    <span>Excellent for quick refreshers</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="hero-visual" aria-hidden="true">
+                <div class="hero-blob-cell">
+                  <div class="hero-blob-nucleus">
+                    <div class="hero-blob-nucleolus"></div>
+                    <!-- Chromosomes -->
+                    <div class="chromosome-body" style="top:40%; left:40%; --r:20deg;">
+                      <div class="chromatid left"></div>
+                      <div class="chromatid right"></div>
+                      <div class="centromere"></div>
+                    </div>
+                    <div class="chromosome-body" style="top:50%; left:55%; --r:-10deg;">
+                      <div class="chromatid left"></div>
+                      <div class="chromatid right"></div>
+                      <div class="centromere"></div>
+                    </div>
+                  </div>
+                  <!-- Organelles -->
+                  <div class="hero-er"></div> <!-- Endoplasmic Reticulum -->
+                  <div class="hero-ribosomes"></div>
+
+                  <!-- Centrosomes (Mitosis) - Near Nucleus -->
+                  <div class="hero-centrosome" style="top:25%; left:28%; transform: rotate(-15deg);">
+                    <div class="hero-centriole h"></div>
+                    <div class="hero-centriole v"></div>
+                  </div>
+                  <div class="hero-centrosome" style="top:20%; left:35%; transform: rotate(10deg);">
+                    <div class="hero-centriole h"></div>
+                    <div class="hero-centriole v"></div>
+                  </div>
+
+                  <!-- Mitochondria - Spread OUT & Varied -->
+                  <div class="hero-blob-organelle hero-organelle-mito"
+                    style="top:15%; left:50%; transform: rotate(15deg);"></div>
+                  <div class="hero-blob-organelle hero-organelle-mito"
+                    style="bottom:20%; left:25%; transform: rotate(-45deg) scale(0.9);"></div>
+                  <div class="hero-blob-organelle hero-organelle-mito"
+                    style="bottom:25%; right:15%; transform: rotate(60deg) scale(1.1);"></div>
+                  <div class="hero-blob-organelle hero-organelle-mito"
+                    style="top:45%; right:8%; transform: rotate(90deg) scale(0.8);"></div>
+
+                  <!-- Golgi - Peripheral -->
+                  <div class="hero-blob-organelle hero-organelle-golgi"
+                    style="top:20%; right:25%; transform: rotate(-10deg);"></div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- OVERVIEW TOGGLE -->
+      <section class="overview-section">
+        <div class="container">
+          <div class="glass-panel reveal-on-scroll">
+            <div class="panel-inner">
+              <div class="overview-header">
+                <div>
+                  <h2 class="section-heading">Mitosis vs. Meiosis at a Glance</h2>
+
+                </div>
+
+                <div class="process-toggle" role="tablist" aria-label="Switch between mitosis and meiosis"
+                  data-active="mitosis">
+                  <div class="process-toggle-highlight" aria-hidden="true"></div>
+                  <button class="process-toggle-btn is-active" role="tab" aria-selected="true" data-process="mitosis">
+                    Mitosis
+                  </button>
+                  <button class="process-toggle-btn" role="tab" aria-selected="false" data-process="meiosis">
+                    Meiosis
+                  </button>
+                </div>
+              </div>
+
+              <div class="overview-grid">
+                <div class="overview-copy">
+                  <div data-overview="mitosis">
+                    <p>
+                      <strong>Mitosis</strong> is how most of your body cells divide. It produces
+                      <strong>two genetically identical daughter cells</strong> from one original cell, preserving
+                      the chromosome number.
+                    </p>
+                    <ul>
+                      <li>Used for growth, tissue repair, and asexual reproduction.</li>
+                      <li>Single division after DNA replication in interphase.</li>
+                      <li>Each daughter cell is a <strong>clone</strong> of the parent cell.</li>
+                    </ul>
+                  </div>
+
+                  <div data-overview="meiosis" style="display:none;">
+                    <p>
+                      <strong>Meiosis</strong> is a two-step division that creates
+                      <strong>four genetically unique haploid cells</strong>, essential for sexual reproduction.
+                    </p>
+                    <ul>
+                      <li>Occurs in germ cells to form gametes (sperm and eggs).</li>
+                      <li>Two rounds of division: Meiosis I and Meiosis II.</li>
+                      <li>Introduces variation via crossing over and independent assortment.</li>
+                    </ul>
+                  </div>
+                </div>
+
+                <div class="overview-infographic" aria-label="Summary comparison infographic">
+                  <div class="overview-column">
+                    <div class="overview-column-header">
+                      <span>Mitosis</span>
+                      <span class="overview-tag">Somatic cells</span>
+                    </div>
+                    <div class="overview-number">
+                      2 <span>daughters</span>
+                    </div>
+                    <ul class="overview-list">
+                      <li>
+                        <span class="overview-list-label">Divisions</span>
+                        <span>1 round (PMAT + cytokinesis)</span>
+                      </li>
+                      <li>
+                        <span class="overview-list-label">Ploidy</span>
+                        <span>2n → 2n (diploid stays diploid)</span>
+                      </li>
+                      <li>
+                        <span class="overview-list-label">Genetics</span>
+                        <span>Identical to each other and to the parent cell</span>
+                      </li>
+                    </ul>
+                    <div class="overview-pill-bar">
+                      <div class="overview-pill">Growth &amp; repair</div>
+                      <div class="overview-pill">Asexual reproduction</div>
+                    </div>
+                  </div>
+
+                  <div class="overview-column">
+                    <div class="overview-column-header">
+                      <span>Meiosis</span>
+                      <span class="overview-tag">Gamete formation</span>
+                    </div>
+                    <div class="overview-number">
+                      4 <span>daughters</span>
+                    </div>
+                    <ul class="overview-list">
+                      <li>
+                        <span class="overview-list-label">Divisions</span>
+                        <span>2 rounds (Meiosis I &amp; II)</span>
+                      </li>
+                      <li>
+                        <span class="overview-list-label">Ploidy</span>
+                        <span>2n → n (diploid to haploid)</span>
+                      </li>
+                      <li>
+                        <span class="overview-list-label">Genetics</span>
+                        <span>Each cell is genetically unique, not identical</span>
+                      </li>
+                    </ul>
+                    <div class="overview-pill-bar">
+                      <div class="overview-pill">Crossing over</div>
+                      <div class="overview-pill">Independent assortment</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- MITOSIS -->
+      <section id="mitosis">
+        <div class="container">
+          <div class="glass-panel reveal-on-scroll">
+            <div class="panel-inner">
+              <h2 class="section-heading">Mitosis: Step-by-Step Timeline</h2>
+              <p class="section-subtitle">
+                Click each phase in the timeline to update the diagram. Each drawing is a stylized snapshot of
+                what’s happening to chromosomes, the nucleus, and the cell membrane.
+              </p>
+
+              <div class="mitosis-layout" aria-label="Mitosis interactive timeline">
+                <!-- Timeline -->
+                <div class="timeline" role="tablist" aria-orientation="vertical">
+                  <div class="timeline-step is-active" data-mitosis-step="interphase" role="tab" aria-selected="true">
+                    <div class="timeline-step-label">
+                      <span class="timeline-step-title">Interphase</span>
+                      <span class="timeline-step-badge">Preparation</span>
+                    </div>
+                    <div class="timeline-step-desc">
+                      Cell grows, does its job, and copies DNA.
+                    </div>
+                  </div>
+                  <div class="timeline-step" data-mitosis-step="prophase" role="tab" aria-selected="false">
+                    <div class="timeline-step-label">
+                      <span class="timeline-step-title">Prophase</span>
+                      <span class="timeline-step-badge">Condensing</span>
+                    </div>
+                    <div class="timeline-step-desc">
+                      Chromosomes condense,nuclear envelope breaks down.
+                    </div>
+                  </div>
+                  <div class="timeline-step" data-mitosis-step="metaphase" role="tab" aria-selected="false">
+                    <div class="timeline-step-label">
+                      <span class="timeline-step-title">Metaphase</span>
+                      <span class="timeline-step-badge">Alignment</span>
+                    </div>
+                    <div class="timeline-step-desc">
+                      Chromosomes line up at the cell’s equator.
+                    </div>
+                  </div>
+                  <div class="timeline-step" data-mitosis-step="anaphase" role="tab" aria-selected="false">
+                    <div class="timeline-step-label">
+                      <span class="timeline-step-title">Anaphase</span>
+                      <span class="timeline-step-badge">Separation</span>
+                    </div>
+                    <div class="timeline-step-desc">
+                      Sister chromatids are pulled to opposite poles.
+                    </div>
+                  </div>
+                  <div class="timeline-step" data-mitosis-step="telophase" role="tab" aria-selected="false">
+                    <div class="timeline-step-label">
+                      <span class="timeline-step-title">Telophase</span>
+                      <span class="timeline-step-badge">Rebuild</span>
+                    </div>
+                    <div class="timeline-step-desc">
+                      New nuclei form, chromosomes relax.
+                    </div>
+                  </div>
+                  <div class="timeline-step" data-mitosis-step="cytokinesis" role="tab" aria-selected="false">
+                    <div class="timeline-step-label">
+                      <span class="timeline-step-title">Cytokinesis</span>
+                      <span class="timeline-step-badge">Split</span>
+                    </div>
+                    <div class="timeline-step-desc">
+                      Cell pinches into two identical cells.
+                    </div>
+                  </div>
+                  <div class="timeline-footer">
+                    Tip: Click a phase name to see its (attempted) visualisation and explanation.
+                  </div>
+                </div>
+
+                <!-- Visual + Text Column (Side-by-Side) -->
+                <div class="mitosis-visual">
+                  <div class="mitosis-diagram" aria-hidden="true">
+                    <!-- Interphase -->
+                    <!-- Interphase: Centrosomes duplicate, Chromatin visible -->
+                    <div class="mitosis-frame is-active" data-stage="interphase">
+                      <div class="diagram-cell">
+                        <div class="diagram-nucleus">
+                          <!-- Loose Chromatin Threads -->
+                          <div class="diagram-chromatin" style="top:30%; left:22%; width:60%; transform:rotate(18deg);">
+                          </div>
+                          <div class="diagram-chromatin"
+                            style="top:45%; left:18%; width:66%; transform:rotate(-14deg); animation-delay: -2s;"></div>
+                          <div class="diagram-chromatin"
+                            style="top:58%; left:28%; width:50%; transform:rotate(20deg); animation-delay: -4s;"></div>
+                          <div class="diagram-chromatin"
+                            style="top:38%; left:30%; width:46%; transform:rotate(40deg); animation-delay: -6s;"></div>
+                        </div>
+                        <!-- Centrosomes (Duplicated) -->
+                        <div class="diagram-centrosome" style="top:25%; left:20%; transform: rotate(-10deg);"></div>
+                        <div class="diagram-centrosome" style="top:28%; left:25%; transform: rotate(10deg);"></div>
+                      </div>
+                    </div>
+
+                    <!-- Prophase -->
+                    <!-- Prophase: Spindles form, Envelope breaks, Chromosomes condense -->
+                    <div class="mitosis-frame" data-stage="prophase">
+                      <div class="diagram-cell">
+                        <!-- Migrating Centrosomes & Spindles -->
+                        <div class="diagram-centrosome" style="top:20%; left:25%;"></div>
+                        <div class="diagram-centrosome" style="top:20%; right:25%;"></div>
+                        <div class="diagram-spindle"
+                          style="top:20%; left:50%; width:50%; transform:translate(-50%,0); opacity:0.5;"></div>
+
+                        <div class="diagram-nucleus">
+                          <!-- X-shaped chromosomes (2n=4) -->
+                          <div class="chromosome-body" style="top:25%; left:35%; transform:rotate(-15deg);">
+                            <div class="chromatid left"></div>
+                            <div class="chromatid right"></div>
+                            <div class="centromere"></div>
+                          </div>
+                          <div class="chromosome-body" style="top:30%; left:55%; transform:rotate(20deg);">
+                            <div class="chromatid left"></div>
+                            <div class="chromatid right"></div>
+                            <div class="centromere"></div>
+                          </div>
+                          <div class="chromosome-body" style="top:55%; left:40%; transform:rotate(5deg);">
+                            <div class="chromatid left"></div>
+                            <div class="chromatid right"></div>
+                            <div class="centromere"></div>
+                          </div>
+                          <div class="chromosome-body" style="top:50%; left:60%; transform:rotate(-10deg);">
+                            <div class="chromatid left"></div>
+                            <div class="chromatid right"></div>
+                            <div class="centromere"></div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- Metaphase -->
+                    <!-- Metaphase: Alignment at plate -->
+                    <div class="mitosis-frame" data-stage="metaphase">
+                      <div class="diagram-cell">
+                        <!-- Spindle Poles -->
+                        <div class="diagram-centrosome" style="top:50%; left:5%; transform:translate(0,-50%);"></div>
+                        <div class="diagram-centrosome" style="top:50%; right:5%; transform:translate(0,-50%);"></div>
+
+                        <div class="metaphase-plate"></div>
+
+                        <!-- Spindle Lines -->
+                        <div class="diagram-spindle"
+                          style="top:30%; left:50%; width:80%; transform:translate(-50%,-50%) rotate(15deg);"></div>
+                        <div class="diagram-spindle"
+                          style="top:70%; left:50%; width:80%; transform:translate(-50%,-50%) rotate(-15deg);"></div>
+
+                        <!-- Aligned X chromosomes (4) -->
+                        <div class="chromosome-body"
+                          style="top:20%; left:50%; transform:translate(-50%,0) rotate(90deg);">
+                          <div class="chromatid left"></div>
+                          <div class="chromatid right"></div>
+                          <div class="centromere"></div>
+                        </div>
+                        <div class="chromosome-body"
+                          style="top:36%; left:50%; transform:translate(-50%,0) rotate(90deg);">
+                          <div class="chromatid left"></div>
+                          <div class="chromatid right"></div>
+                          <div class="centromere"></div>
+                        </div>
+                        <div class="chromosome-body"
+                          style="top:52%; left:50%; transform:translate(-50%,0) rotate(90deg);">
+                          <div class="chromatid left"></div>
+                          <div class="chromatid right"></div>
+                          <div class="centromere"></div>
+                        </div>
+                        <div class="chromosome-body"
+                          style="top:68%; left:50%; transform:translate(-50%,0) rotate(90deg);">
+                          <div class="chromatid left"></div>
+                          <div class="chromatid right"></div>
+                          <div class="centromere"></div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- Anaphase -->
+                    <!-- Anaphase: V separation -->
+                    <div class="mitosis-frame" data-stage="anaphase">
+                      <div class="diagram-cell diagram-cell--elongated">
+                        <!-- Spindle Poles -->
+                        <div class="diagram-centrosome" style="top:50%; left:5%; transform:translate(0,-50%);"></div>
+                        <div class="diagram-centrosome" style="top:50%; right:5%; transform:translate(0,-50%);"></div>
+
+                        <!-- V shapes pulled left -->
+                        <div class="chromatid-v" style="top:25%; left:30%; transform: rotate(90deg)"></div>
+                        <div class="chromatid-v" style="top:45%; left:30%; transform: rotate(90deg)"></div>
+                        <div class="chromatid-v" style="top:65%; left:30%; transform: rotate(90deg)"></div>
+
+                        <!-- V shapes pulled right -->
+                        <div class="chromatid-v" style="top:25%; right:30%; transform: rotate(-90deg)"></div>
+                        <div class="chromatid-v" style="top:45%; right:30%; transform: rotate(-90deg)"></div>
+                        <div class="chromatid-v" style="top:65%; right:30%; transform: rotate(-90deg)"></div>
+                      </div>
+                    </div>
+
+                    <!-- Telophase: Deep Pinch visualization -->
+                    <div class="mitosis-frame" data-stage="telophase">
+                      <div class="diagram-cell diagram-cell--pinched">
+                        <!-- Left Lobe -->
+                        <div class="diagram-lobe">
+                          <div class="diagram-nucleus diagram-nucleus--small" style="left:20%; right:auto;"></div>
+                          <div class="diagram-chromatin" style="top:40%; left:26%; width:20%;"></div>
+                        </div>
+                        <!-- Right Lobe -->
+                        <div class="diagram-lobe">
+                          <div class="diagram-nucleus diagram-nucleus--small" style="right:20%; left:auto;"></div>
+                          <div class="diagram-chromatin" style="top:40%; right:26%; width:20%;"></div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- Cytokinesis -->
+                    <!-- Cytokinesis -->
+                    <div class="mitosis-frame" data-stage="cytokinesis">
+                      <div class="diagram-cell diagram-cell--double">
+                        <div class="diagram-cell-mini">
+                          <div class="diagram-nucleus diagram-nucleus--small">
+                            <div class="diagram-chromatin" style="top:40%; left:28%; width:44%;"></div>
+                            <div class="diagram-chromatin" style="top:55%; left:30%; width:40%;"></div>
+                          </div>
+                        </div>
+                        <div class="diagram-cell-mini">
+                          <div class="diagram-nucleus diagram-nucleus--small">
+                            <div class="diagram-chromatin" style="top:40%; left:28%; width:44%;"></div>
+                            <div class="diagram-chromatin" style="top:55%; left:30%; width:40%;"></div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Text Column -->
+                  <div class="mitosis-visual-copy">
+                    <div class="mitosis-stage-label">Current phase</div>
+                    <div class="mitosis-stage-title" data-mitosis-title>Interphase</div>
+                    <p data-mitosis-text>
+                      The cell is not yet dividing, but it’s busy. It grows, performs its normal functions, and
+                      copies all of its DNA so there’s a complete set ready for each future daughter cell.
+                    </p>
+                    <ul class="mitosis-bullets" data-mitosis-points>
+                      <li>DNA exists as relaxed chromatin spread through the nucleus.</li>
+                      <li>The cell increases in size and builds new organelles.</li>
+                      <li>At the end of interphase, DNA has been fully duplicated.</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+  </div>
+  </section>
+
+  <!-- MEIOSIS -->
+  <section id="meiosis">
+    <div class="container">
+      <div class="glass-panel reveal-on-scroll">
+        <div class="panel-inner">
+          <h2 class="section-heading">Meiosis: Two Rounds, Four Unique Cells</h2>
+          <p class="section-subtitle">
+            Step through Meiosis I and Meiosis II. The diagram shows how one diploid cell becomes four
+            genetically different haploid cells, with crossing over and two rounds of division.
+          </p>
+
+          <div class="meiosis-layout" aria-label="Meiosis interactive sequence">
+            <div>
+              <div class="meiosis-columns">
+                <!-- Meiosis I -->
+                <div class="meiosis-column" data-round="I">
+                  <div class="meiosis-column-header">
+                    <div class="meiosis-title">Meiosis I</div>
+                    <div class="meiosis-label">Reduction division</div>
+                  </div>
+                  <ul class="meiosis-steps" aria-label="Meiosis I steps">
+                    <li class="meiosis-step is-active" data-meiosis-step="prophase1">
+                      Prophase I <span>Pairing &amp; crossing over</span>
+                    </li>
+                    <li class="meiosis-step" data-meiosis-step="metaphase1">
+                      Metaphase I <span>Homologous pairs align</span>
+                    </li>
+                    <li class="meiosis-step" data-meiosis-step="anaphase1">
+                      Anaphase I <span>Homologs separate</span>
+                    </li>
+                    <li class="meiosis-step" data-meiosis-step="telophase1">
+                      Telophase I <span>Two haploid nuclei</span>
+                    </li>
+                    <li class="meiosis-step" data-meiosis-step="cytokinesis1">
+                      Cytokinesis I <span>Two haploid cells</span>
+                    </li>
+                  </ul>
+                </div>
+
+                <!-- Meiosis II -->
+                <div class="meiosis-column" data-round="II">
+                  <div class="meiosis-column-header">
+                    <div class="meiosis-title">Meiosis II</div>
+                    <div class="meiosis-label">Chromatid division</div>
+                  </div>
+                  <ul class="meiosis-steps" aria-label="Meiosis II steps">
+                    <li class="meiosis-step" data-meiosis-step="prophase2">
+                      Prophase II <span>Spindles reform</span>
+                    </li>
+                    <li class="meiosis-step" data-meiosis-step="metaphase2">
+                      Metaphase II <span>Chromosomes align</span>
+                    </li>
+                    <li class="meiosis-step" data-meiosis-step="anaphase2">
+                      Anaphase II <span>Chromatids separate</span>
+                    </li>
+                    <li class="meiosis-step" data-meiosis-step="telophase2">
+                      Telophase II <span>Nuclei reform</span>
+                    </li>
+                    <li class="meiosis-step" data-meiosis-step="cytokinesis2">
+                      Cytokinesis II <span>Four haploid cells</span>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+
+              <div class="meiosis-controls" aria-live="polite">
+                <button class="btn btn-ghost" id="playMeiosis">
+                  ▶ Play all (Meiosis I &amp; II)
+                </button>
+                <span id="playMeiosisStatus">Ready to play sequence.</span>
+              </div>
+            </div>
+
+            <!-- Meiosis visual -->
+            <div class="meiosis-visual" aria-live="polite">
+              <div class="meiosis-diagram" aria-hidden="true">
+                <!-- Prophase I -->
+                <!-- Prophase I: Tetrads, Crossing Over, Envelope breaks -->
+                <div class="meiosis-frame is-active" data-step="prophase1">
+                  <div class="diagram-cell">
+                    <!-- Spindles forming -->
+                    <div class="diagram-centrosome" style="top:25%; left:25%;"></div>
+                    <div class="diagram-centrosome" style="top:25%; right:25%;"></div>
+                    <div class="diagram-spindle" style="top:25%; left:50%; width:40%; opacity:0.4;"></div>
+
+                    <div class="diagram-nucleus">
+                      <!-- Tetrad 1 -->
+                      <div class="chromosome-body" style="top:35%; left:40%; transform:rotate(10deg); z-index:2;">
+                        <div class="chromatid left" style="background:var(--accent-meiosis);"></div>
+                        <!-- Crossing over segment -->
+                        <div class="chromatid right"
+                          style="background:linear-gradient(to bottom, var(--accent-meiosis) 70%, #f97316 70%);"></div>
+                        <div class="centromere"></div>
+                      </div>
+                      <div class="chromosome-body" style="top:38%; left:45%; transform:rotate(10deg); z-index:1;">
+                        <!-- Crossing over segment -->
+                        <div class="chromatid left"
+                          style="background:linear-gradient(to bottom, #f97316 70%, var(--accent-meiosis) 70%);"></div>
+                        <div class="chromatid right" style="background:#f97316;"></div>
+                        <div class="centromere"></div>
+                      </div>
+
+                      <!-- Tetrad 2 -->
+                      <div class="chromosome-body" style="top:60%; left:50%; transform:rotate(-20deg); z-index:2;">
+                        <div class="chromatid left" style="background:var(--accent-meiosis);"></div>
+                        <div class="chromatid right" style="background:var(--accent-meiosis);"></div>
+                        <div class="centromere"></div>
+                      </div>
+                      <div class="chromosome-body" style="top:63%; left:55%; transform:rotate(-20deg); z-index:1;">
+                        <div class="chromatid left" style="background:#f97316;"></div>
+                        <div class="chromatid right" style="background:#f97316;"></div>
+                        <div class="centromere"></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Metaphase I -->
+                <!-- Metaphase I: Tetrads align -->
+                <div class="meiosis-frame" data-step="metaphase1">
+                  <div class="diagram-cell">
+                    <!-- Spindle Poles -->
+                    <div class="diagram-centrosome" style="top:50%; left:5%; transform:translate(0,-50%);"></div>
+                    <div class="diagram-centrosome" style="top:50%; right:5%; transform:translate(0,-50%);"></div>
+
+                    <div class="metaphase-plate"></div>
+
+                    <!-- Spindles -->
+                    <div class="diagram-spindle"
+                      style="top:35%; left:50%; width:80%; transform:translate(-50%,-50%) rotate(10deg);"></div>
+                    <div class="diagram-spindle"
+                      style="top:65%; left:50%; width:80%; transform:translate(-50%,-50%) rotate(-10deg);"></div>
+
+                    <!-- Tetrad 1 Aligned -->
+                    <div class="chromosome-body" style="top:25%; left:46%; transform:translateX(-50%) rotate(90deg);">
+                      <div class="chromatid left" style="background:var(--accent-meiosis);"></div>
+                      <div class="chromatid right"
+                        style="background:linear-gradient(to bottom, var(--accent-meiosis) 70%, #f97316 70%);"></div>
+                      <div class="centromere"></div>
+                    </div>
+                    <!-- Homologous Pair -->
+                    <div class="chromosome-body" style="top:32%; left:46%; transform:translateX(-50%) rotate(90deg);">
+                      <div class="chromatid left"
+                        style="background:linear-gradient(to bottom, #f97316 70%, var(--accent-meiosis) 70%);"></div>
+                      <div class="chromatid right" style="background:#f97316;"></div>
+                      <div class="centromere"></div>
+                    </div>
+
+                    <!-- Tetrad 2 Aligned -->
+                    <div class="chromosome-body" style="top:58%; left:46%; transform:translateX(-50%) rotate(90deg);">
+                      <div class="chromatid left" style="background:#f97316;"></div>
+                      <div class="chromatid right" style="background:#f97316;"></div>
+                      <div class="centromere"></div>
+                    </div>
+                    <!-- Homologous Pair -->
+                    <div class="chromosome-body" style="top:65%; left:46%; transform:translateX(-50%) rotate(90deg);">
+                      <div class="chromatid left" style="background:var(--accent-meiosis);"></div>
+                      <div class="chromatid right" style="background:var(--accent-meiosis);"></div>
+                      <div class="centromere"></div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Anaphase I -->
+                <div class="meiosis-frame" data-step="anaphase1">
+                  <div class="diagram-cell diagram-cell--elongated">
+                    <!-- Homologs separating (whole X's) -->
+                    <div class="chromosome-body" style="top:25%; left:30%; transform:rotate(45deg);">
+                      <div class="chromatid left" style="background:#a855f7;"></div>
+                      <div class="chromatid right" style="background:#a855f7;"></div>
+                      <div class="centromere"></div>
+                    </div>
+                    <div class="chromosome-body" style="top:55%; left:30%; transform:rotate(45deg);">
+                      <div class="chromatid left" style="background:#f97316;"></div>
+                      <div class="chromatid right" style="background:#f97316;"></div>
+                      <div class="centromere"></div>
+                    </div>
+
+                    <div class="chromosome-body" style="top:25%; right:30%; transform:rotate(-45deg);">
+                      <div class="chromatid left" style="background:#f97316;"></div>
+                      <div class="chromatid right" style="background:#f97316;"></div>
+                      <div class="centromere"></div>
+                    </div>
+                    <div class="chromosome-body" style="top:55%; right:30%; transform:rotate(-45deg);">
+                      <div class="chromatid left" style="background:#a855f7;"></div>
+                      <div class="chromatid right" style="background:#a855f7;"></div>
+                      <div class="centromere"></div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Telophase I: Deep Pinch -->
+                <div class="meiosis-frame" data-step="telophase1">
+                  <div class="diagram-cell diagram-cell--pinched">
+                    <div class="diagram-lobe">
+                      <div class="diagram-nucleus diagram-nucleus--small" style="left:20%;"></div>
+                      <!-- Haploid n=2 -->
+                      <div class="diagram-chromatin" style="top:45%; left:26%; width:20%; background:#a855f7;"></div>
+                      <div class="diagram-chromatin" style="top:55%; left:30%; width:18%; background:#f97316;"></div>
+                    </div>
+                    <div class="diagram-lobe">
+                      <div class="diagram-nucleus diagram-nucleus--small" style="right:20%;"></div>
+                      <!-- Haploid n=2 -->
+                      <div class="diagram-chromatin" style="top:45%; right:26%; width:20%; background:#f97316;"></div>
+                      <div class="diagram-chromatin" style="top:55%; right:30%; width:18%; background:#a855f7;"></div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Cytokinesis I -->
+                <div class="meiosis-frame" data-step="cytokinesis1">
+                  <div class="diagram-cell diagram-cell--double">
+                    <div class="diagram-cell-mini">
+                      <div class="diagram-nucleus diagram-nucleus--small"></div>
+                      <div class="diagram-chromatin" style="top:40%; left:28%; width:30%; background:#a855f7;"></div>
+                    </div>
+                    <div class="diagram-cell-mini">
+                      <div class="diagram-nucleus diagram-nucleus--small"></div>
+                      <div class="diagram-chromatin" style="top:40%; left:28%; width:30%; background:#f97316;"></div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Prophase II -->
+                <!-- Prophase II: Two haploid cells, new spindles -->
+                <div class="meiosis-frame" data-step="prophase2">
+                  <div class="diagram-cell diagram-cell--double">
+                    <div class="diagram-cell-mini">
+                      <!-- Spindles forming -->
+                      <div class="diagram-spindle"
+                        style="top:50%; left:50%; width:60%; transform:translate(-50%,-50%) rotate(45deg); opacity:0.3;">
+                      </div>
+                      <div class="diagram-nucleus diagram-nucleus--small">
+                        <!-- Haploid X: Mixed Purple/Orange -->
+                        <div class="chromosome-body" style="top:40%; left:40%; transform:rotate(10deg) scale(0.8);">
+                          <div class="chromatid left" style="background:var(--accent-meiosis);"></div>
+                          <div class="chromatid right"
+                            style="background:linear-gradient(to bottom, var(--accent-meiosis) 70%, #f97316 70%);">
+                          </div>
+                          <div class="centromere"></div>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="diagram-cell-mini">
+                      <!-- Spindles forming -->
+                      <div class="diagram-spindle"
+                        style="top:50%; left:50%; width:60%; transform:translate(-50%,-50%) rotate(-45deg); opacity:0.3;">
+                      </div>
+                      <div class="diagram-nucleus diagram-nucleus--small">
+                        <!-- Haploid X: Mixed Orange/Purple -->
+                        <div class="chromosome-body" style="top:40%; left:40%; transform:rotate(-10deg) scale(0.8);">
+                          <div class="chromatid left"
+                            style="background:linear-gradient(to bottom, #f97316 70%, var(--accent-meiosis) 70%);">
+                          </div>
+                          <div class="chromatid right" style="background:#f97316;"></div>
+                          <div class="centromere"></div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Metaphase II -->
+                <!-- Metaphase II: Individual alignment -->
+                <div class="meiosis-frame" data-step="metaphase2">
+                  <div class="diagram-cell diagram-cell--double">
+                    <div class="diagram-cell-mini">
+                      <div class="metaphase-plate" style="height:60%; top:20%;"></div>
+                      <!-- Spindle -->
+                      <div class="diagram-spindle"
+                        style="top:50%; left:50%; width:90%; transform:translate(-50%,-50%) rotate(0deg);"></div>
+
+                      <div class="chromosome-body"
+                        style="top:44%; left:50%; transform:translate(-50%,0) rotate(90deg) scale(0.8);">
+                        <div class="chromatid left" style="background:var(--accent-meiosis);"></div>
+                        <div class="chromatid right"
+                          style="background:linear-gradient(to bottom, var(--accent-meiosis) 70%, #f97316 70%);"></div>
+                        <div class="centromere"></div>
+                      </div>
+                    </div>
+                    <div class="diagram-cell-mini">
+                      <div class="metaphase-plate" style="height:60%; top:20%;"></div>
+                      <!-- Spindle -->
+                      <div class="diagram-spindle"
+                        style="top:50%; left:50%; width:90%; transform:translate(-50%,-50%) rotate(0deg);"></div>
+
+                      <div class="chromosome-body"
+                        style="top:44%; left:50%; transform:translate(-50%,0) rotate(90deg) scale(0.8);">
+                        <div class="chromatid left"
+                          style="background:linear-gradient(to bottom, #f97316 70%, var(--accent-meiosis) 70%);"></div>
+                        <div class="chromatid right" style="background:#f97316;"></div>
+                        <div class="centromere"></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Anaphase II -->
+                <!-- Anaphase II: Sister chromatids separate -->
+                <div class="meiosis-frame" data-step="anaphase2">
+                  <div class="diagram-cell diagram-cell--double">
+                    <div class="diagram-cell-mini">
+                      <!-- Purple -> Mixed -->
+                      <div class="chromatid-v"
+                        style="top:25%; left:25%; transform:rotate(90deg); background:var(--accent-meiosis);"></div>
+                      <div class="chromatid-v"
+                        style="top:25%; right:25%; transform:rotate(-90deg); background:linear-gradient(to bottom, var(--accent-meiosis) 50%, #f97316 50%);">
+                      </div>
+                    </div>
+                    <div class="diagram-cell-mini">
+                      <!-- Mixed -> Orange -->
+                      <div class="chromatid-v"
+                        style="top:25%; left:25%; transform:rotate(90deg); background:linear-gradient(to bottom, #f97316 50%, var(--accent-meiosis) 50%);">
+                      </div>
+                      <div class="chromatid-v"
+                        style="top:25%; right:25%; transform:rotate(-90deg); background:#f97316;"></div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Telophase II -->
+                <!-- Telophase II: 2 -> 4 Nuclei reforming -->
+                <div class="meiosis-frame" data-step="telophase2">
+                  <div class="diagram-cell diagram-cell--double">
+                    <div class="diagram-cell-mini">
+                      <div class="diagram-nucleus diagram-nucleus--small" style="left:10%; right:auto;"></div>
+                      <div class="diagram-nucleus diagram-nucleus--small" style="right:10%; left:auto;"></div>
+                      <!-- Reforming Chromatin (Haploid sets) -->
+                      <div class="diagram-chromatin"
+                        style="top:45%; left:15%; width:20%; background:var(--accent-meiosis);"></div>
+                      <div class="diagram-chromatin" style="top:45%; right:15%; width:20%; background:#f97316;"></div>
+                    </div>
+                    <div class="diagram-cell-mini">
+                      <div class="diagram-nucleus diagram-nucleus--small" style="left:10%; right:auto;"></div>
+                      <div class="diagram-nucleus diagram-nucleus--small" style="right:10%; left:auto;"></div>
+                      <!-- Reforming Chromatin (Haploid sets) -->
+                      <div class="diagram-chromatin"
+                        style="top:45%; left:15%; width:20%; background:var(--accent-meiosis);"></div>
+                      <div class="diagram-chromatin" style="top:45%; right:15%; width:20%; background:#f97316;"></div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Cytokinesis II -->
+                <!-- Cytokinesis II: 4 Haploid Cells -->
+                <div class="meiosis-frame" data-step="cytokinesis2">
+                  <div
+                    style="width:100%; height:90%; display:grid; grid-template-columns:repeat(2,1fr); grid-template-rows:repeat(2,1fr); gap:6%;">
+                    <!-- Cell 1: Pure Purple (Parental A) -->
+                    <div class="diagram-cell-mini" style="width:100%;">
+                      <div class="diagram-nucleus diagram-nucleus--small">
+                        <div class="diagram-chromatin"
+                          style="top:45%; left:30%; width:40%; height:4px; background:#a855f7; box-shadow:0 0 5px #a855f7;">
+                        </div>
+                      </div>
+                    </div>
+                    <!-- Cell 2: Purple + Orange Tip (Recombinant A) -->
+                    <div class="diagram-cell-mini" style="width:100%;">
+                      <div class="diagram-nucleus diagram-nucleus--small">
+                        <div class="diagram-chromatin"
+                          style="top:45%; left:30%; width:40%; height:4px; background:linear-gradient(90deg, #a855f7 70%, #f97316 70%); box-shadow:0 0 5px #a855f7;">
+                        </div>
+                      </div>
+                    </div>
+                    <!-- Cell 3: Orange + Purple Tip (Recombinant B) -->
+                    <div class="diagram-cell-mini" style="width:100%;">
+                      <div class="diagram-nucleus diagram-nucleus--small">
+                        <div class="diagram-chromatin"
+                          style="top:45%; left:30%; width:40%; height:4px; background:linear-gradient(90deg, #f97316 70%, #a855f7 70%); box-shadow:0 0 5px #f97316;">
+                        </div>
+                      </div>
+                    </div>
+                    <!-- Cell 4: Pure Orange (Parental B) -->
+                    <div class="diagram-cell-mini" style="width:100%;">
+                      <div class="diagram-nucleus diagram-nucleus--small">
+                        <div class="diagram-chromatin"
+                          style="top:45%; left:30%; width:40%; height:4px; background:#f97316; box-shadow:0 0 5px #f97316;">
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Text Description (Moved inside Visual for side-by-side) -->
+              <div class="meiosis-visual-copy">
+                <div class="meiosis-stage-label">Current step</div>
+                <div class="meiosis-stage-title" data-meiosis-title>Prophase I (Meiosis I)</div>
+                <p data-meiosis-text>
+                  Homologous chromosomes pair up in tetrads and exchange DNA segments in crossing over.
+                  This shuffles genes, creating new combinations before any cells are made.
+                </p>
+                <ul class="meiosis-bullets" data-meiosis-points>
+                  <li>Homologous chromosomes pair side by side (synapsis), forming tetrads.</li>
+                  <li>Crossing over swaps DNA between non-sister chromatids.</li>
+                  <li>Spindle fibers begin forming; the nuclear envelope breaks down.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+    </div>
+  </section>
+
+  <!-- COMPARISON -->
+  <section id="comparison">
+    <div class="container">
+      <div class="glass-panel reveal-on-scroll">
+        <div class="panel-inner">
+          <h2 class="section-heading">Side-by-Side: Mitosis vs. Meiosis</h2>
+          <p class="section-subtitle">
+            Quick recap of how mitosis and meiosis differ in structure, outcome, and where they happen in
+            the body. Hover or tap each card to focus it.
+          </p>
+
+          <div class="comparison-grid" aria-label="Comparison cards">
+            <article class="comparison-card">
+              <div class="comparison-card-header">
+                <div class="comparison-title">Number of divisions</div>
+                <div class="comparison-label">Structure</div>
+              </div>
+              <ul class="comparison-list">
+                <li>
+                  <span class="comparison-icon">①</span>
+                  <span><strong>Mitosis:</strong> One division: prophase, metaphase, anaphase, telophase, then
+                    cytokinesis.</span>
+                </li>
+                <li>
+                  <span class="comparison-icon">②</span>
+                  <span><strong>Meiosis:</strong> Two divisions: Meiosis I and Meiosis II, each with their own
+                    phases.</span>
+                </li>
+              </ul>
+            </article>
+
+            <article class="comparison-card">
+              <div class="comparison-card-header">
+                <div class="comparison-title">Daughter cells produced</div>
+                <div class="comparison-label">Quantity</div>
+              </div>
+              <ul class="comparison-list">
+                <li>
+                  <span class="comparison-icon">2×</span>
+                  <span><strong>Mitosis:</strong> Produces two daughter cells.</span>
+                </li>
+                <li>
+                  <span class="comparison-icon">4×</span>
+                  <span><strong>Meiosis:</strong> Produces four daughter cells.</span>
+                </li>
+              </ul>
+            </article>
+
+            <article class="comparison-card">
+              <div class="comparison-card-header">
+                <div class="comparison-title">Genetic similarity</div>
+                <div class="comparison-label">Genetics</div>
+              </div>
+              <ul class="comparison-list">
+                <li>
+                  <span class="comparison-icon">◎</span>
+                  <span><strong>Mitosis:</strong> Cells are genetically identical to the parent and to each
+                    other.</span>
+                </li>
+                <li>
+                  <span class="comparison-icon">✶</span>
+                  <span><strong>Meiosis:</strong> Cells are genetically unique due to crossing over and independent
+                    assortment.</span>
+                </li>
+              </ul>
+            </article>
+
+            <article class="comparison-card">
+              <div class="comparison-card-header">
+                <div class="comparison-title">Ploidy &amp; where it occurs</div>
+                <div class="comparison-label">Context</div>
+              </div>
+              <ul class="comparison-list">
+                <li>
+                  <span class="comparison-icon">2n</span>
+                  <span><strong>Mitosis:</strong> 2n → 2n, occurs in somatic (body) cells.</span>
+                </li>
+                <li>
+                  <span class="comparison-icon">n</span>
+                  <span><strong>Meiosis:</strong> 2n → n, occurs in germ cells to form gametes.</span>
+                </li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <div>Made with ❤️ by Risko, Janko, Samko</div>
+      </div>
+      <div class="footer-links">
+        <a href="#top" class="footer-link">Back to top</a>
+      </div>
+    </div>
+    <div class="footer-gradient-bar" aria-hidden="true"></div>
+  </footer>
+  </div>
+
+  <script>
+    // Reduce Motion toggle
+    (function () {
+      const body = document.body;
+      const toggle = document.getElementById('reduceMotionToggle');
+      const stored = localStorage.getItem('reduceMotion');
+      const prefersReduced = window.matchMedia &&
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const shouldReduce = stored === 'true' || (stored === null && prefersReduced);
+
+      if (shouldReduce) {
+        body.classList.add('reduce-motion');
+        if (toggle) toggle.checked = true;
+      }
+
+      if (toggle) {
+        toggle.addEventListener('change', () => {
+          if (toggle.checked) {
+            body.classList.add('reduce-motion');
+            localStorage.setItem('reduceMotion', 'true');
+          } else {
+            body.classList.remove('reduce-motion');
+            localStorage.setItem('reduceMotion', 'false');
+          }
+        });
+      }
+    })();
+
+    // Smooth scroll for CTA buttons
+    (function () {
+      document.querySelectorAll('[data-scroll-target]').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          const targetSelector = btn.getAttribute('data-scroll-target');
+          const target = document.querySelector(targetSelector);
+          if (target) {
+            e.preventDefault();
+            target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        });
+      });
+    })();
+
+    // Overview toggle (Mitosis / Meiosis)
+    (function () {
+      const processButtons = document.querySelectorAll('.process-toggle-btn');
+      const overviewBlocks = document.querySelectorAll('[data-overview]');
+      const processToggle = document.querySelector('.process-toggle');
+      const body = document.body;
+
+      processButtons.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const process = btn.getAttribute('data-process');
+
+          processButtons.forEach(b => {
+            b.classList.remove('is-active');
+            b.setAttribute('aria-selected', 'false');
+          });
+          btn.classList.add('is-active');
+          btn.setAttribute('aria-selected', 'true');
+
+          body.setAttribute('data-process', process);
+          if (processToggle) processToggle.setAttribute('data-active', process);
+
+          overviewBlocks.forEach(block => {
+            block.style.display = block.getAttribute('data-overview') === process ? 'block' : 'none';
+          });
+        });
+      });
+    })();
+
+    // Scroll-triggered reveal
+    (function () {
+      const revealEls = document.querySelectorAll('.reveal-on-scroll');
+      if (!('IntersectionObserver' in window)) {
+        revealEls.forEach(el => el.classList.add('is-visible'));
+        return;
+      }
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.15 });
+
+      revealEls.forEach(el => observer.observe(el));
+    })();
+
+    // Mitosis interactive timeline
+    (function () {
+      const steps = document.querySelectorAll('[data-mitosis-step]');
+      const frames = document.querySelectorAll('.mitosis-frame');
+      const titleEl = document.querySelector('[data-mitosis-title]');
+      const textEl = document.querySelector('[data-mitosis-text]');
+      const pointsEl = document.querySelector('[data-mitosis-points]');
+
+      if (!steps.length || !frames.length || !titleEl || !textEl || !pointsEl) return;
+
+      const copyByStage = {
+        interphase: {
+          title: 'Interphase',
+          text: 'The cell grows, performs its normal functions, and copies all of its DNA in preparation for division.',
+          bullets: [
+            'DNA is in the form of loose chromatin, spread throughout the nucleus.',
+            'The cell grows and duplicates organelles.',
+            'At the end of interphase, each chromosome has been replicated.'
+          ]
+        },
+        prophase: {
+          title: 'Prophase',
+          text: 'Chromatin coils into visible chromosomes, and the nuclear envelope begins to break down.',
+          bullets: [
+            'Sister chromatids are joined at their centromeres.',
+            'Centrosomes move apart and start forming the mitotic spindle.',
+            'The nucleolus disappears.'
+          ]
+        },
+        metaphase: {
+          title: 'Metaphase',
+          text: 'Chromosomes line up along the middle (equator) of the cell, attached to spindle fibers.',
+          bullets: [
+            'Each chromosome is attached to spindle fibers from opposite poles.',
+            'Alignment ensures each daughter cell will receive one copy of every chromosome.',
+            'A checkpoint confirms all chromosomes are correctly attached before moving on.'
+          ]
+        },
+        anaphase: {
+          title: 'Anaphase',
+          text: 'Sister chromatids separate and are pulled toward opposite poles of the cell.',
+          bullets: [
+            'Centromeres split, allowing chromatids to separate.',
+            'Separated chromatids are now individual chromosomes.',
+            'The cell elongates as microtubules push the poles apart.'
+          ]
+        },
+        telophase: {
+          title: 'Telophase',
+          text: 'Chromosomes arrive at the poles and begin to uncoil. New nuclear envelopes form around them.',
+          bullets: [
+            'Two nuclei form, one at each end of the cell.',
+            'Chromosomes relax back into chromatin.',
+            'The spindle breaks down.'
+          ]
+        },
+        cytokinesis: {
+          title: 'Cytokinesis',
+          text: 'The cytoplasm divides, producing two genetically identical daughter cells.',
+          bullets: [
+            'In animal cells, a cleavage furrow pinches the cell membrane inward.',
+            'Organelles are distributed between the two new cells.',
+            'Result: two diploid daughter cells identical to the parent cell.'
+          ]
+        }
+      };
+
+      function setStage(stage) {
+        const data = copyByStage[stage];
+        if (data) {
+          titleEl.textContent = data.title;
+          textEl.textContent = data.text;
+          pointsEl.innerHTML = '';
+          data.bullets.forEach(txt => {
+            const li = document.createElement('li');
+            li.textContent = txt;
+            pointsEl.appendChild(li);
+          });
+        }
+
+        frames.forEach(frame => {
+          frame.classList.toggle('is-active', frame.getAttribute('data-stage') === stage);
+        });
+      }
+
+      steps.forEach(step => {
+        step.addEventListener('click', () => {
+          const stage = step.getAttribute('data-mitosis-step');
+          if (!stage) return;
+
+          steps.forEach(s => {
+            s.classList.remove('is-active');
+            s.setAttribute('aria-selected', 'false');
+          });
+          step.classList.add('is-active');
+          step.setAttribute('aria-selected', 'true');
+
+          setStage(stage);
+        });
+      });
+    })();
+
+    // Meiosis interactive sequence
+    (function () {
+      const steps = document.querySelectorAll('[data-meiosis-step]');
+      const frames = document.querySelectorAll('.meiosis-frame');
+      const titleEl = document.querySelector('[data-meiosis-title]');
+      const textEl = document.querySelector('[data-meiosis-text]');
+      const pointsEl = document.querySelector('[data-meiosis-points]');
+      const playBtn = document.getElementById('playMeiosis');
+      const statusEl = document.getElementById('playMeiosisStatus');
+
+      let playTimer = null;
+      let playing = false;
+
+      if (!steps.length || !frames.length || !titleEl || !textEl || !pointsEl || !playBtn || !statusEl) return;
+
+      const copyByStep = {
+        prophase1: {
+          title: 'Prophase I (Meiosis I)',
+          text: 'Homologous chromosomes pair up and exchange DNA in crossing over, creating new gene combinations.',
+          bullets: [
+            'Homologous chromosomes undergo synapsis, forming tetrads.',
+            'Crossing over swaps segments between non-sister chromatids.',
+            'Nuclear envelope breaks down; spindle begins to form.'
+          ]
+        },
+        metaphase1: {
+          title: 'Metaphase I (Meiosis I)',
+          text: 'Tetrads (paired homologous chromosomes) align along the cell equator.',
+          bullets: [
+            'Each homolog in a pair faces opposite poles.',
+            'Random orientation contributes to independent assortment.',
+            'Spindle fibers attach to homologous chromosomes from opposite poles.'
+          ]
+        },
+        anaphase1: {
+          title: 'Anaphase I (Meiosis I)',
+          text: 'Homologous chromosomes separate and move to opposite poles. Sister chromatids stay together.',
+          bullets: [
+            'The chromosome number is reduced from diploid to haploid.',
+            'Each pole receives one chromosome from each homologous pair.',
+            'Sister chromatids remain joined at their centromeres.'
+          ]
+        },
+        telophase1: {
+          title: 'Telophase I (Meiosis I)',
+          text: 'Chromosomes gather at the poles, and nuclei may reform around each haploid set.',
+          bullets: [
+            'Two nuclei may briefly form, each with a haploid set of chromosomes.',
+            'Chromosomes may partially uncoil.',
+            'The cell prepares to divide into two haploid cells.'
+          ]
+        },
+        cytokinesis1: {
+          title: 'Cytokinesis I (Meiosis I)',
+          text: 'The cytoplasm divides, forming two haploid daughter cells.',
+          bullets: [
+            'Each cell has one chromosome from each homologous pair.',
+            'No new DNA replication occurs after this step.',
+            'Both cells move directly into Meiosis II.'
+          ]
+        },
+        prophase2: {
+          title: 'Prophase II (Meiosis II)',
+          text: 'In each haploid cell, chromosomes condense and a new spindle forms.',
+          bullets: [
+            'Nuclear envelopes (if present) break down again.',
+            'Spindle fibers form in each cell.',
+            'Chromosomes are still composed of sister chromatids.'
+          ]
+        },
+        metaphase2: {
+          title: 'Metaphase II (Meiosis II)',
+          text: 'Chromosomes line up individually along the equator of each cell.',
+          bullets: [
+            'Sister chromatids face opposite poles.',
+            'Spindle fibers from each pole attach to chromatids.',
+            'Arrangement is similar to metaphase in mitosis.'
+          ]
+        },
+        anaphase2: {
+          title: 'Anaphase II (Meiosis II)',
+          text: 'Sister chromatids finally separate and move toward opposite poles.',
+          bullets: [
+            'Centromeres split, releasing chromatids.',
+            'Each chromatid becomes an individual chromosome.',
+            'Chromosomes move to opposite ends of each cell.'
+          ]
+        },
+        telophase2: {
+          title: 'Telophase II (Meiosis II)',
+          text: 'Chromosomes reach the poles and new nuclei form around them in each cell.',
+          bullets: [
+            'Chromosomes decondense back into chromatin.',
+            'Spindle fibers disassemble.',
+            'Each nucleus now contains a haploid set of chromosomes.'
+          ]
+        },
+        cytokinesis2: {
+          title: 'Cytokinesis II (Meiosis II)',
+          text: 'Both cells divide, resulting in four genetically unique haploid cells.',
+          bullets: [
+            'Each gamete contains one copy of each chromosome.',
+            'Genetic variation arises from crossing over and independent assortment.',
+            'These cells can develop into sperm or egg cells in animals.'
+          ]
+        }
+      };
+
+      function setMeiosisStep(step) {
+        const data = copyByStep[step];
+        if (data) {
+          titleEl.textContent = data.title;
+          textEl.textContent = data.text;
+          pointsEl.innerHTML = '';
+          data.bullets.forEach(txt => {
+            const li = document.createElement('li');
+            li.textContent = txt;
+            pointsEl.appendChild(li);
+          });
+        }
+
+        frames.forEach(frame => {
+          frame.classList.toggle('is-active', frame.getAttribute('data-step') === step);
+        });
+
+        steps.forEach(s => {
+          s.classList.toggle('is-active', s.getAttribute('data-meiosis-step') === step);
+        });
+      }
+
+      steps.forEach(stepEl => {
+        stepEl.addEventListener('click', () => {
+          const step = stepEl.getAttribute('data-meiosis-step');
+          if (!step) return;
+
+          if (playing) {
+            clearInterval(playTimer);
+            playing = false;
+            playBtn.textContent = '▶ Play all (Meiosis I & II)';
+            statusEl.textContent = 'Playback paused.';
+          }
+
+          setMeiosisStep(step);
+        });
+      });
+
+      function playSequence() {
+        const order = [
+          'prophase1',
+          'metaphase1',
+          'anaphase1',
+          'telophase1',
+          'cytokinesis1',
+          'prophase2',
+          'metaphase2',
+          'anaphase2',
+          'telophase2',
+          'cytokinesis2'
+        ];
+
+        if (playing) {
+          clearInterval(playTimer);
+          playing = false;
+          playBtn.textContent = '▶ Play all (Meiosis I & II)';
+          statusEl.textContent = 'Playback stopped.';
+          return;
+        }
+
+        let index = 0;
+        const reduceMotion = document.body.classList.contains('reduce-motion');
+
+        playing = true;
+        playBtn.textContent = '⏸ Pause sequence';
+        statusEl.textContent = 'Playing meiosis sequence...';
+
+        setMeiosisStep(order[index]);
+        index++;
+
+        if (reduceMotion) {
+          order.slice(1).forEach(step => setMeiosisStep(step));
+          playing = false;
+          playBtn.textContent = '▶ Play all (Meiosis I & II)';
+          statusEl.textContent = 'Sequence previewed with reduced motion.';
+          return;
+        }
+
+        playTimer = setInterval(() => {
+          if (index >= order.length) {
+            clearInterval(playTimer);
+            playing = false;
+            playBtn.textContent = '▶ Play all (Meiosis I & II)';
+            statusEl.textContent = 'Sequence finished: four haploid cells produced.';
+            return;
+          }
+          setMeiosisStep(order[index]);
+          index++;
+        }, 2600);
+      }
+
+      playBtn.addEventListener('click', playSequence);
+    })();
+  </script>
+</body>
+
+</html>
